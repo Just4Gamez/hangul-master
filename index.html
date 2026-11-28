@@ -183,6 +183,23 @@ html,body{margin:0;padding:0;width:100%;height:100%;font-family:'Nunito',sans-se
   border:3px solid var(--ink);border-radius:24px;
 }
 
+/* Latihan Perbualan */
+.gel{max-width:90%;padding:10px 14px;border:3px solid var(--ink);border-radius:18px;display:flex;flex-direction:column;gap:2px;}
+.gel.app{align-self:flex-start;background:var(--pt);border-bottom-left-radius:4px;}
+.gel.awak{align-self:flex-end;background:var(--dp2);border-bottom-right-radius:4px;}
+.gel .gp{font-weight:900;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#64748B;}
+.gel .gk{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:18px;color:var(--nv);line-height:1.3;word-break:keep-all;}
+.gel .gr{font-weight:800;font-size:12px;color:#B84A62;}
+.gel .gm{font-weight:700;font-size:12px;color:#334155;}
+.tb.merakam{background:var(--mr);color:#fff;animation:rpDenyut 1s ease-in-out infinite;}
+@keyframes rpDenyut{0%,100%{box-shadow:0 0 0 0 rgba(212,71,74,.55);}50%{box-shadow:0 0 0 10px rgba(212,71,74,0);}}
+
+/* Writing Lab berpandu */
+.wr-kotak{position:relative;width:100%;aspect-ratio:1/1;max-width:170px;overflow:hidden;}
+.wr-kotak canvas{position:absolute;left:0;top:0;width:100%;height:100%;}
+.wr-titik{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:3px solid var(--nv);pointer-events:none;display:none;animation:wrDenyut 1.1s ease-out infinite;}
+@keyframes wrDenyut{0%{transform:scale(.5);opacity:1;}100%{transform:scale(1.8);opacity:0;}}
+
 /* Jadual Nota */
 .tbl-wrap{overflow-x:auto;border:3px solid var(--ink);border-radius:18px;background:var(--pt);}
 table.nt-tbl{width:100%;border-collapse:collapse;font-size:13px;text-align:left;}
@@ -275,6 +292,20 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
 
       <!-- Grid Modul Utama -->
       <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="cd1" onclick="mulaUlangKaji()">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="position:relative;width:48px;height:48px;border-radius:16px;background:var(--pt);color:var(--nv);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span class="ms">event_repeat</span>
+              <span id="srs-lencana" style="display:none;position:absolute;top:-10px;right:-10px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--mr);color:#fff;border:2px solid var(--ink);font-size:12px;font-weight:900;align-items:center;justify-content:center;">0</span>
+            </div>
+            <div>
+              <div style="font-weight:800;font-size:16px;color:var(--nv);">Ulang Kaji Berjarak</div>
+              <div id="srs-info" style="font-size:12px;font-weight:700;color:#475569;">...</div>
+            </div>
+          </div>
+          <span class="ms" style="color:var(--nv);">chevron_right</span>
+        </div>
+
         <div class="cd1" onclick="bukaSkim('scr-intro')">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="width:48px;height:48px;border-radius:16px;background:var(--nv);color:var(--dp2);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -321,7 +352,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
             </div>
             <div>
               <div style="font-weight:800;font-size:16px;color:var(--nv);">Conversation Lab (44 Situasi)</div>
-              <div style="font-size:12px;font-weight:700;color:#475569;"><span id="home-cnt-conv">Dialog</span> harian sebenar di Korea</div>
+              <div style="font-size:12px;font-weight:700;color:#475569;"><span id="home-cnt-conv">Dialog</span> harian + latihan berlakon bertutur</div>
             </div>
           </div>
           <span class="ms" style="color:var(--nv);">chevron_right</span>
@@ -451,6 +482,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
         <button class="rb nv" onclick="bunyiWriting()" aria-label="Dengar Audio"><span class="ms">volume_up</span></button>
       </div>
 
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;flex-shrink:0;" id="writing-kat"></div>
       <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;flex-shrink:0;" id="writing-pills"></div>
 
       <div class="kt" style="display:flex;flex-direction:column;gap:14px;align-items:center;">
@@ -459,27 +491,29 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
           <span style="font-weight:800;font-size:14px;color:var(--nv);" id="wr-title">Vokal: 아</span>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;">
-          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-            <span class="mn" style="font-size:11px;color:var(--nv);">Panduan Gurisan</span>
-            <div class="stroke-box" style="width:140px;height:140px;display:flex;align-items:center;justify-content:center;">
-              <span id="wr-guide" class="hangul" style="font-size:68px;font-weight:900;color:var(--dp);">아</span>
-            </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;justify-items:center;">
+          <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <span class="mn" style="font-size:11px;color:var(--nv);">Contoh Cara Tulis</span>
+            <div class="stroke-box wr-kotak"><canvas id="demo-canvas" aria-label="Animasi urutan gurisan"></canvas></div>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;">
             <span class="mn" style="font-size:11px;color:var(--nv);">Kanvas Latihan</span>
-            <div class="stroke-box" style="width:140px;height:140px;overflow:hidden;touch-action:none;">
-              <canvas id="draw-canvas" width="140" height="140" style="width:140px;height:140px;cursor:crosshair;"></canvas>
+            <div class="stroke-box wr-kotak">
+              <canvas id="guide-canvas"></canvas>
+              <canvas id="draw-canvas" style="cursor:crosshair;touch-action:none;" aria-label="Kanvas latihan menulis"></canvas>
+              <span id="wr-titik" class="wr-titik"></span>
             </div>
           </div>
         </div>
 
+        <div id="wr-status" role="status" style="width:100%;padding:10px 12px;border-radius:16px;border:3px solid var(--ink);font-size:13px;font-weight:800;line-height:1.4;background:var(--dp3);color:var(--nv);">Mula dari titik berdenyut.</div>
+
         <div class="kt kr" style="width:100%;padding:12px;">
-          <p id="wr-stroke" class="isi1" style="font-size:13px;white-space:pre-line;"></p>
+          <div id="wr-stroke" class="isi1" style="font-size:13px;"></div>
         </div>
 
         <div style="display:flex;gap:10px;width:100%;">
-          <button class="tb pt sm" style="flex:1;" onclick="padamKanvas()"><span class="ms">refresh</span> Padam</button>
+          <button class="tb pt sm" style="flex:1;" onclick="wrUlang()"><span class="ms">refresh</span> Ulang</button>
           <button class="tb nv sm" style="flex:1;" onclick="gerakWriting(1)">Seterusnya <span class="ms">arrow_forward</span></button>
         </div>
       </div>
@@ -520,6 +554,9 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
         <button id="btn-st-next" class="tb sm" onclick="gerakStudy(1)">Seterusnya <span class="ms">arrow_forward</span></button>
       </div>
 
+      <button id="btn-rp" class="tb lebar" style="display:none;" onclick="bukaRP()">
+        <span class="ms">forum</span> Latihan Perbualan (Berlakon &amp; Bertutur)
+      </button>
       <button class="tb hj lebar" onclick="mulaKuiz()">
         <span class="ms">quiz</span> Mula Kuiz (10 Soalan Rawak)
       </button>
@@ -531,7 +568,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
     <!-- 10. KUIZ INTERAKTIF -->
     <section id="scr-quiz" class="screen bg-navy-dots">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <button class="rb" onclick="bukaSkim('scr-study')" aria-label="Tutup Kuiz"><span class="ms">close</span></button>
+        <button class="rb" onclick="tutupKuiz()" aria-label="Tutup Kuiz"><span class="ms">close</span></button>
         <h2 class="jd1" id="qz-header">Soalan 1/10</h2>
         <div class="pil-hud" style="background:var(--mr);color:var(--pt);"><span class="ms" style="font-size:18px;">favorite</span><span id="qz-nyawa">3</span></div>
       </div>
@@ -547,6 +584,21 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
       <div id="qz-opsi" style="display:flex;flex-direction:column;gap:10px;"></div>
 
       <button id="btn-semak" class="tb lebar" disabled onclick="semakJawapan()">Semak Jawapan</button>
+    </section>
+
+    <!-- 10b. LATIHAN PERBUALAN (BERLAKON) -->
+    <section id="scr-roleplay" class="screen bg-navy-dots">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <button class="rb" onclick="tutupRP()" aria-label="Tutup Latihan"><span class="ms">close</span></button>
+        <h2 class="jd1" id="rp-kira">Giliran 1/4</h2>
+        <button class="rb pt" onclick="rpDengarSemula()" aria-label="Dengar Semula"><span class="ms">volume_up</span></button>
+      </div>
+      <div class="kt" style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+        <div id="rp-peranan" style="font-weight:800;font-size:13px;color:var(--nv);"></div>
+        <div id="rp-tahap" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;"></div>
+      </div>
+      <div id="rp-sembang" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div id="rp-aksi" class="kt" style="display:flex;flex-direction:column;gap:10px;"></div>
     </section>
 
     <!-- 11. KAMUS (WORDS) -->
@@ -691,20 +743,260 @@ const vokalAsas = [
 ];
 
 const writingData = [
-  {char:"아",rumi:"a",type:"Vokal Asas",stroke:"1. Garis tegak ke bawah\n2. Melintang ke kanan"},
-  {char:"야",rumi:"ya",type:"Vokal Asas",stroke:"1. Tegak ke bawah\n2. Dua melintang ke kanan"},
-  {char:"어",rumi:"eo",type:"Vokal Asas",stroke:"1. Melintang ke kiri\n2. Tegak ke bawah"},
-  {char:"여",rumi:"yeo",type:"Vokal Asas",stroke:"1. Dua melintang ke kiri\n2. Tegak ke bawah"},
-  {char:"오",rumi:"o",type:"Vokal Asas",stroke:"1. Tegak pendek ke atas\n2. Melintang di bawah"},
-  {char:"요",rumi:"yo",type:"Vokal Asas",stroke:"1. Dua tegak pendek\n2. Melintang di bawah"},
-  {char:"우",rumi:"u",type:"Vokal Asas",stroke:"1. Melintang di atas\n2. Tegak ke bawah"},
-  {char:"유",rumi:"yu",type:"Vokal Asas",stroke:"1. Melintang di atas\n2. Dua tegak ke bawah"},
-  {char:"ㅡ",rumi:"eu",type:"Vokal Asas",stroke:"1. Garis melintang lurus"},
-  {char:"ㅣ",rumi:"i",type:"Vokal Asas",stroke:"1. Garis tegak lurus ke bawah"},
-  {char:"ㄱ",rumi:"g/k",type:"Konsonan Asas",stroke:"1. Melintang ke kanan lalu turun ke bawah"},
-  {char:"ㄴ",rumi:"n",type:"Konsonan Asas",stroke:"1. Turun ke bawah\n2. Melintang ke kanan"},
-  {char:"ㅁ",rumi:"m",type:"Konsonan Asas",stroke:"1. Turun ke bawah\n2. Melintang & turun\n3. Tutup bawah"},
-  {char:"ㅅ",rumi:"s",type:"Konsonan Asas",stroke:"1. Garis serong kiri\n2. Garis serong kanan"}
+  {char:"아",rumi:"a",type:"Suku Kata",kat:"suku",
+   gur:[{t:'bulat',c:[32,50],r:19},
+        {t:'garis',p:[[72,14],[72,86]]},
+        {t:'garis',p:[[72,50],[88,50]]}],
+   nota:["Bulatan ㅇ: mula dari atas, putar ke kiri (lawan jam)","Garis tegak ke bawah","Garis pendek ke kanan di tengah"]},
+  {char:"야",rumi:"ya",type:"Suku Kata",kat:"suku",
+   gur:[{t:'bulat',c:[32,50],r:19},
+        {t:'garis',p:[[70,14],[70,86]]},
+        {t:'garis',p:[[70,38],[86,38]]},
+        {t:'garis',p:[[70,62],[86,62]]}],
+   nota:["Bulatan ㅇ: mula dari atas, putar lawan jam","Garis tegak ke bawah","Garis pendek ke kanan (atas)","Garis pendek ke kanan (bawah)"]},
+  {char:"어",rumi:"eo",type:"Suku Kata",kat:"suku",
+   gur:[{t:'bulat',c:[28,50],r:17},
+        {t:'garis',p:[[54,50],[72,50]]},
+        {t:'garis',p:[[72,14],[72,86]]}],
+   nota:["Bulatan ㅇ: mula dari atas, putar lawan jam","Garis pendek ke kanan (di kiri garis tegak)","Garis tegak ke bawah"]},
+  {char:"여",rumi:"yeo",type:"Suku Kata",kat:"suku",
+   gur:[{t:'bulat',c:[28,50],r:17},
+        {t:'garis',p:[[54,38],[72,38]]},
+        {t:'garis',p:[[54,62],[72,62]]},
+        {t:'garis',p:[[72,14],[72,86]]}],
+   nota:["Bulatan ㅇ: mula dari atas, putar lawan jam","Garis pendek ke kanan (atas)","Garis pendek ke kanan (bawah)","Garis tegak ke bawah"]},
+  {char:"오",rumi:"o",type:"Suku Kata",kat:"suku",
+   gur:[{t:'bulat',c:[50,30],r:17},
+        {t:'garis',p:[[50,56],[50,78]]},
+        {t:'garis',p:[[20,80],[80,80]]}],
+   nota:["Bulatan ㅇ di atas: mula dari atas, putar lawan jam","Garis tegak pendek ke bawah","Garis melintang ke kanan di bawah"]},
+  {char:"요",rumi:"yo",type:"Suku Kata",kat:"suku",
+   gur:[{t:'bulat',c:[50,30],r:17},
+        {t:'garis',p:[[38,56],[38,78]]},
+        {t:'garis',p:[[62,56],[62,78]]},
+        {t:'garis',p:[[20,80],[80,80]]}],
+   nota:["Bulatan ㅇ di atas: mula dari atas, putar lawan jam","Garis tegak pendek (kiri)","Garis tegak pendek (kanan)","Garis melintang ke kanan di bawah"]},
+  {char:"우",rumi:"u",type:"Suku Kata",kat:"suku",
+   gur:[{t:'bulat',c:[50,32],r:17},
+        {t:'garis',p:[[20,62],[80,62]]},
+        {t:'garis',p:[[50,62],[50,86]]}],
+   nota:["Bulatan ㅇ di atas: mula dari atas, putar lawan jam","Garis melintang ke kanan","Garis tegak pendek ke bawah"]},
+  {char:"유",rumi:"yu",type:"Suku Kata",kat:"suku",
+   gur:[{t:'bulat',c:[50,32],r:17},
+        {t:'garis',p:[[20,62],[80,62]]},
+        {t:'garis',p:[[38,62],[38,86]]},
+        {t:'garis',p:[[62,62],[62,86]]}],
+   nota:["Bulatan ㅇ di atas: mula dari atas, putar lawan jam","Garis melintang ke kanan","Garis tegak pendek (kiri)","Garis tegak pendek (kanan)"]},
+  {char:"으",rumi:"eu",type:"Suku Kata",kat:"suku",
+   gur:[{t:'bulat',c:[50,32],r:17},
+        {t:'garis',p:[[20,68],[80,68]]}],
+   nota:["Bulatan ㅇ di atas: mula dari atas, putar lawan jam","Garis melintang ke kanan di bawah"]},
+  {char:"이",rumi:"i",type:"Suku Kata",kat:"suku",
+   gur:[{t:'bulat',c:[32,50],r:19},
+        {t:'garis',p:[[72,14],[72,86]]}],
+   nota:["Bulatan ㅇ di kiri: mula dari atas, putar lawan jam","Garis tegak ke bawah di kanan"]},
+  {char:"ㅏ",rumi:"a",type:"Vokal Asas",kat:"vokal",
+   gur:[{t:'garis',p:[[38,12],[38,88]]},
+        {t:'garis',p:[[38,50],[64,50]]}],
+   nota:["Garis tegak ke bawah","Garis pendek ke kanan di tengah"]},
+  {char:"ㅑ",rumi:"ya",type:"Vokal Asas",kat:"vokal",
+   gur:[{t:'garis',p:[[38,12],[38,88]]},
+        {t:'garis',p:[[38,36],[62,36]]},
+        {t:'garis',p:[[38,62],[62,62]]}],
+   nota:["Garis tegak ke bawah","Garis pendek ke kanan (atas)","Garis pendek ke kanan (bawah)"]},
+  {char:"ㅓ",rumi:"eo",type:"Vokal Asas",kat:"vokal",
+   gur:[{t:'garis',p:[[36,50],[60,50]]},
+        {t:'garis',p:[[60,12],[60,88]]}],
+   nota:["Garis pendek ke kanan (di kiri garis tegak)","Garis tegak ke bawah"]},
+  {char:"ㅕ",rumi:"yeo",type:"Vokal Asas",kat:"vokal",
+   gur:[{t:'garis',p:[[36,36],[60,36]]},
+        {t:'garis',p:[[36,62],[60,62]]},
+        {t:'garis',p:[[60,12],[60,88]]}],
+   nota:["Garis pendek ke kanan (atas)","Garis pendek ke kanan (bawah)","Garis tegak ke bawah"]},
+  {char:"ㅗ",rumi:"o",type:"Vokal Asas",kat:"vokal",
+   gur:[{t:'garis',p:[[50,30],[50,60]]},
+        {t:'garis',p:[[18,62],[82,62]]}],
+   nota:["Garis tegak pendek ke bawah","Garis melintang ke kanan di bawah"]},
+  {char:"ㅛ",rumi:"yo",type:"Vokal Asas",kat:"vokal",
+   gur:[{t:'garis',p:[[36,30],[36,60]]},
+        {t:'garis',p:[[64,30],[64,60]]},
+        {t:'garis',p:[[18,62],[82,62]]}],
+   nota:["Garis tegak pendek (kiri)","Garis tegak pendek (kanan)","Garis melintang ke kanan di bawah"]},
+  {char:"ㅜ",rumi:"u",type:"Vokal Asas",kat:"vokal",
+   gur:[{t:'garis',p:[[18,38],[82,38]]},
+        {t:'garis',p:[[50,38],[50,70]]}],
+   nota:["Garis melintang ke kanan","Garis tegak pendek ke bawah"]},
+  {char:"ㅠ",rumi:"yu",type:"Vokal Asas",kat:"vokal",
+   gur:[{t:'garis',p:[[18,38],[82,38]]},
+        {t:'garis',p:[[36,38],[36,70]]},
+        {t:'garis',p:[[64,38],[64,70]]}],
+   nota:["Garis melintang ke kanan","Garis tegak pendek (kiri)","Garis tegak pendek (kanan)"]},
+  {char:"ㅡ",rumi:"eu",type:"Vokal Asas",kat:"vokal",
+   gur:[{t:'garis',p:[[15,50],[85,50]]}],
+   nota:["Garis melintang lurus dari kiri ke kanan"]},
+  {char:"ㅣ",rumi:"i",type:"Vokal Asas",kat:"vokal",
+   gur:[{t:'garis',p:[[50,12],[50,88]]}],
+   nota:["Garis tegak lurus dari atas ke bawah"]},
+  {char:"ㄱ",rumi:"g/k",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[22,22],[78,22],[78,84]]}],
+   nota:["Melintang ke kanan, kemudian turun ke bawah (satu gerakan)"]},
+  {char:"ㄴ",rumi:"n",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[24,16],[24,78],[80,78]]}],
+   nota:["Turun ke bawah, kemudian melintang ke kanan (satu gerakan)"]},
+  {char:"ㄷ",rumi:"d/t",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[24,22],[78,22]]},
+        {t:'garis',p:[[24,22],[24,78],[78,78]]}],
+   nota:["Garis melintang di atas, ke kanan","Turun ke bawah, kemudian melintang ke kanan"]},
+  {char:"ㄹ",rumi:"r/l",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[24,16],[76,16],[76,48]]},
+        {t:'garis',p:[[24,48],[76,48]]},
+        {t:'garis',p:[[24,48],[24,80],[76,80]]}],
+   nota:["Melintang ke kanan, kemudian turun (seperti ㄱ)","Garis melintang di tengah, ke kanan","Turun dari kiri, kemudian melintang ke kanan di bawah"]},
+  {char:"ㅁ",rumi:"m",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[24,22],[24,78]]},
+        {t:'garis',p:[[31,22],[76,22],[76,78]]},
+        {t:'garis',p:[[31,78],[76,78]]}],
+   nota:["Garis tegak di kiri, turun ke bawah","Melintang di atas ke kanan, kemudian turun (satu gerakan)","Tutup di bawah, dari kiri ke kanan"]},
+  {char:"ㅂ",rumi:"b/p",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[28,16],[28,84]]},
+        {t:'garis',p:[[72,16],[72,84]]},
+        {t:'garis',p:[[28,50],[72,50]]},
+        {t:'garis',p:[[28,84],[72,84]]}],
+   nota:["Garis tegak di kiri","Garis tegak di kanan","Garis melintang di tengah","Garis melintang di bawah"]},
+  {char:"ㅅ",rumi:"s",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[50,16],[18,84]]},
+        {t:'garis',p:[[39,40],[82,84]]}],
+   nota:["Garis serong ke kiri bawah dari puncak","Garis serong ke kanan bawah dari tengah garis pertama"]},
+  {char:"ㅇ",rumi:"ng (senyap di awal)",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'bulat',c:[50,50],r:26}],
+   nota:["Bulatan: mula dari atas, putar ke kiri (lawan jam)"]},
+  {char:"ㅈ",rumi:"j",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[22,22],[78,22]]},
+        {t:'garis',p:[[50,22],[20,84]]},
+        {t:'garis',p:[[38,47],[80,84]]}],
+   nota:["Garis melintang di atas","Garis serong ke kiri bawah","Garis serong ke kanan bawah"]},
+  {char:"ㅊ",rumi:"ch",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[38,10],[62,10]]},
+        {t:'garis',p:[[22,30],[78,30]]},
+        {t:'garis',p:[[50,30],[20,88]]},
+        {t:'garis',p:[[38,53],[80,88]]}],
+   nota:["Garis pendek di paling atas","Garis melintang di bawahnya","Garis serong ke kiri bawah","Garis serong ke kanan bawah"]},
+  {char:"ㅋ",rumi:"k",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[24,22],[70,22],[70,84]]},
+        {t:'garis',p:[[24,52],[70,52]]}],
+   nota:["Melintang ke kanan, kemudian turun (seperti ㄱ)","Garis melintang di tengah, ke kanan"]},
+  {char:"ㅌ",rumi:"t",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[24,18],[76,18]]},
+        {t:'garis',p:[[24,50],[76,50]]},
+        {t:'garis',p:[[24,18],[24,82],[76,82]]}],
+   nota:["Garis melintang di atas","Garis melintang di tengah","Turun dari kiri atas, kemudian melintang ke kanan di bawah"]},
+  {char:"ㅍ",rumi:"p",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[16,18],[84,18]]},
+        {t:'garis',p:[[34,18],[34,82]]},
+        {t:'garis',p:[[66,18],[66,82]]},
+        {t:'garis',p:[[16,82],[84,82]]}],
+   nota:["Garis melintang di atas","Garis tegak di kiri","Garis tegak di kanan","Garis melintang di bawah"]},
+  {char:"ㅎ",rumi:"h",type:"Konsonan Asas",kat:"kons",
+   gur:[{t:'garis',p:[[38,12],[62,12]]},
+        {t:'garis',p:[[22,28],[78,28]]},
+        {t:'bulat',c:[50,64],r:19}],
+   nota:["Garis pendek di atas","Garis melintang yang lebih panjang","Bulatan di bawah: mula dari atas, putar lawan jam"]},
+  {char:"ㄲ",rumi:"kk",type:"Konsonan Kembar",kat:"kembar",
+   gur:[{t:'garis',p:[[12,24],[44,24],[44,80]]},
+        {t:'garis',p:[[56,24],[88,24],[88,80]]}],
+   nota:["ㄱ pertama: melintang, kemudian turun","ㄱ kedua: melintang, kemudian turun"]},
+  {char:"ㄸ",rumi:"tt",type:"Konsonan Kembar",kat:"kembar",
+   gur:[{t:'garis',p:[[12,24],[44,24]]},
+        {t:'garis',p:[[12,24],[12,76],[44,76]]},
+        {t:'garis',p:[[56,24],[88,24]]},
+        {t:'garis',p:[[56,24],[56,76],[88,76]]}],
+   nota:["ㄷ pertama: garis melintang di atas","ㄷ pertama: turun, kemudian melintang","ㄷ kedua: garis melintang di atas","ㄷ kedua: turun, kemudian melintang"]},
+  {char:"ㅃ",rumi:"pp",type:"Konsonan Kembar",kat:"kembar",
+   gur:[{t:'garis',p:[[10,20],[10,80]]},
+        {t:'garis',p:[[42,20],[42,80]]},
+        {t:'garis',p:[[10,50],[42,50]]},
+        {t:'garis',p:[[10,80],[42,80]]},
+        {t:'garis',p:[[58,20],[58,80]]},
+        {t:'garis',p:[[90,20],[90,80]]},
+        {t:'garis',p:[[58,50],[90,50]]},
+        {t:'garis',p:[[58,80],[90,80]]}],
+   nota:["ㅂ pertama: garis tegak kiri","ㅂ pertama: garis tegak kanan","ㅂ pertama: garis melintang tengah","ㅂ pertama: garis melintang bawah","ㅂ kedua: garis tegak kiri","ㅂ kedua: garis tegak kanan","ㅂ kedua: garis melintang tengah","ㅂ kedua: garis melintang bawah"]},
+  {char:"ㅆ",rumi:"ss",type:"Konsonan Kembar",kat:"kembar",
+   gur:[{t:'garis',p:[[27,18],[8,84]]},
+        {t:'garis',p:[[20,41],[46,84]]},
+        {t:'garis',p:[[73,18],[54,84]]},
+        {t:'garis',p:[[66,41],[92,84]]}],
+   nota:["ㅅ pertama: serong ke kiri bawah","ㅅ pertama: serong ke kanan bawah","ㅅ kedua: serong ke kiri bawah","ㅅ kedua: serong ke kanan bawah"]},
+  {char:"ㅉ",rumi:"jj",type:"Konsonan Kembar",kat:"kembar",
+   gur:[{t:'garis',p:[[8,22],[46,22]]},
+        {t:'garis',p:[[27,22],[8,84]]},
+        {t:'garis',p:[[19,47],[46,84]]},
+        {t:'garis',p:[[54,22],[92,22]]},
+        {t:'garis',p:[[73,22],[54,84]]},
+        {t:'garis',p:[[65,47],[92,84]]}],
+   nota:["ㅈ pertama: garis melintang di atas","ㅈ pertama: serong ke kiri bawah","ㅈ pertama: serong ke kanan bawah","ㅈ kedua: garis melintang di atas","ㅈ kedua: serong ke kiri bawah","ㅈ kedua: serong ke kanan bawah"]},
+  {char:"ㅐ",rumi:"ae",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[34,12],[34,88]]},
+        {t:'garis',p:[[34,50],[56,50]]},
+        {t:'garis',p:[[62,12],[62,88]]}],
+   nota:["ㅏ: garis tegak ke bawah","ㅏ: garis pendek ke kanan","Garis tegak kedua di kanan"]},
+  {char:"ㅒ",rumi:"yae",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[32,12],[32,88]]},
+        {t:'garis',p:[[32,36],[54,36]]},
+        {t:'garis',p:[[32,62],[54,62]]},
+        {t:'garis',p:[[62,12],[62,88]]}],
+   nota:["ㅑ: garis tegak ke bawah","ㅑ: garis pendek (atas)","ㅑ: garis pendek (bawah)","Garis tegak kedua di kanan"]},
+  {char:"ㅔ",rumi:"e",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[22,50],[44,50]]},
+        {t:'garis',p:[[44,12],[44,88]]},
+        {t:'garis',p:[[66,12],[66,88]]}],
+   nota:["ㅓ: garis pendek ke kanan","ㅓ: garis tegak ke bawah","Garis tegak kedua di kanan"]},
+  {char:"ㅖ",rumi:"ye",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[22,36],[44,36]]},
+        {t:'garis',p:[[22,62],[44,62]]},
+        {t:'garis',p:[[44,12],[44,88]]},
+        {t:'garis',p:[[66,12],[66,88]]}],
+   nota:["ㅕ: garis pendek (atas)","ㅕ: garis pendek (bawah)","ㅕ: garis tegak ke bawah","Garis tegak kedua di kanan"]},
+  {char:"ㅘ",rumi:"wa",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[28,32],[28,58]]},
+        {t:'garis',p:[[10,60],[46,60]]},
+        {t:'garis',p:[[66,12],[66,88]]},
+        {t:'garis',p:[[66,50],[86,50]]}],
+   nota:["ㅗ: garis tegak pendek","ㅗ: garis melintang","ㅏ: garis tegak ke bawah","ㅏ: garis pendek ke kanan"]},
+  {char:"ㅙ",rumi:"wae",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[20,32],[20,58]]},
+        {t:'garis',p:[[6,60],[36,60]]},
+        {t:'garis',p:[[52,12],[52,88]]},
+        {t:'garis',p:[[52,50],[68,50]]},
+        {t:'garis',p:[[80,12],[80,88]]}],
+   nota:["ㅗ: garis tegak pendek","ㅗ: garis melintang","ㅐ: garis tegak ke bawah","ㅐ: garis pendek ke kanan","ㅐ: garis tegak kedua"]},
+  {char:"ㅚ",rumi:"oe",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[30,32],[30,58]]},
+        {t:'garis',p:[[12,60],[52,60]]},
+        {t:'garis',p:[[72,12],[72,88]]}],
+   nota:["ㅗ: garis tegak pendek","ㅗ: garis melintang","ㅣ: garis tegak ke bawah"]},
+  {char:"ㅝ",rumi:"wo",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[8,38],[44,38]]},
+        {t:'garis',p:[[26,38],[26,64]]},
+        {t:'garis',p:[[50,50],[66,50]]},
+        {t:'garis',p:[[66,12],[66,88]]}],
+   nota:["ㅜ: garis melintang","ㅜ: garis tegak pendek","ㅓ: garis pendek ke kanan","ㅓ: garis tegak ke bawah"]},
+  {char:"ㅞ",rumi:"we",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[4,38],[34,38]]},
+        {t:'garis',p:[[19,38],[19,64]]},
+        {t:'garis',p:[[40,50],[54,50]]},
+        {t:'garis',p:[[54,12],[54,88]]},
+        {t:'garis',p:[[76,12],[76,88]]}],
+   nota:["ㅜ: garis melintang","ㅜ: garis tegak pendek","ㅔ: garis pendek ke kanan","ㅔ: garis tegak ke bawah","ㅔ: garis tegak kedua"]},
+  {char:"ㅟ",rumi:"wi",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[10,38],[54,38]]},
+        {t:'garis',p:[[32,38],[32,66]]},
+        {t:'garis',p:[[72,12],[72,88]]}],
+   nota:["ㅜ: garis melintang","ㅜ: garis tegak pendek","ㅣ: garis tegak ke bawah"]},
+  {char:"ㅢ",rumi:"ui",type:"Vokal Majmuk",kat:"majmuk",
+   gur:[{t:'garis',p:[[12,52],[58,52]]},
+        {t:'garis',p:[[74,12],[74,88]]}],
+   nota:["ㅡ: garis melintang","ㅣ: garis tegak di kanan"]}
 ];
 
 const levelsData = [
@@ -1599,6 +1891,1330 @@ const grammarLabData = [
   ]}
 ];
 
+/* Skrip Latihan Perbualan: g = [peranan (a=app, u=pelajar), Hangul, rumi, Melayu] */
+const rolePlayData = {
+ "cv-1": {
+  "app": "Pelayan",
+  "awak": "Pelanggan",
+  "g": [
+   [
+    "a",
+    "어서 오세요. 몇 분이세요?",
+    "eoseo oseyo. myeot buniseyo?",
+    "Selamat datang. Berapa orang?"
+   ],
+   [
+    "u",
+    "두 명이에요.",
+    "du myeong-ieyo.",
+    "Dua orang."
+   ],
+   [
+    "a",
+    "메뉴 여기 있습니다. 뭐 드시겠어요?",
+    "menyu yeogi itseumnida. mwo deusigesseoyo?",
+    "Ini menunya. Awak nak makan apa?"
+   ],
+   [
+    "u",
+    "김치찌개 하나 주세요.",
+    "gimchijjigae hana juseyo.",
+    "Tolong satu sup kimchi."
+   ]
+  ]
+ },
+ "cv-2": {
+  "app": "Pekerja kafe",
+  "awak": "Pelanggan",
+  "g": [
+   [
+    "a",
+    "어서 오세요. 주문하시겠어요?",
+    "eoseo oseyo. jumunhasigesseoyo?",
+    "Selamat datang. Nak buat pesanan?"
+   ],
+   [
+    "u",
+    "아이스 아메리카노 한 잔 주세요.",
+    "aiseu amerikano han jan juseyo.",
+    "Tolong satu Americano ais."
+   ],
+   [
+    "a",
+    "드시고 가세요, 가져가세요?",
+    "deusigo gaseyo, gajyeogaseyo?",
+    "Makan di sini atau bawa pulang?"
+   ],
+   [
+    "u",
+    "가져갈게요.",
+    "gajyeogalgeyo.",
+    "Saya bawa pulang."
+   ]
+  ]
+ },
+ "cv-3": {
+  "app": "Penyambut tetamu",
+  "awak": "Tetamu",
+  "g": [
+   [
+    "a",
+    "어서 오세요. 예약하셨어요?",
+    "eoseo oseyo. yeyakasyeosseoyo?",
+    "Selamat datang. Dah buat tempahan?"
+   ],
+   [
+    "u",
+    "네, 예약했어요.",
+    "ne, yeyakaesseoyo.",
+    "Ya, saya dah tempah."
+   ],
+   [
+    "a",
+    "성함이 어떻게 되세요?",
+    "seonghami eotteoke doeseyo?",
+    "Siapa nama awak?"
+   ],
+   [
+    "u",
+    "제 이름은 아민이에요.",
+    "je ireumeun aminieyo.",
+    "Nama saya Amin."
+   ]
+  ]
+ },
+ "cv-4": {
+  "app": "Doktor",
+  "awak": "Pesakit",
+  "g": [
+   [
+    "a",
+    "어디가 아프세요?",
+    "eodiga apeuseyo?",
+    "Di mana yang sakit?"
+   ],
+   [
+    "u",
+    "머리가 아파요.",
+    "meoriga apayo.",
+    "Kepala saya sakit."
+   ],
+   [
+    "a",
+    "열도 있어요?",
+    "yeoldo isseoyo?",
+    "Ada demam juga?"
+   ],
+   [
+    "u",
+    "네, 열도 조금 있어요.",
+    "ne, yeoldo jogeum isseoyo.",
+    "Ya, ada sedikit demam."
+   ]
+  ]
+ },
+ "cv-5": {
+  "app": "Kerani bank",
+  "awak": "Pelanggan",
+  "g": [
+   [
+    "a",
+    "무엇을 도와드릴까요?",
+    "mueoseul dowadeurilkkayo?",
+    "Apa yang boleh saya bantu?"
+   ],
+   [
+    "u",
+    "계좌를 만들고 싶어요.",
+    "gyejwareul mandeulgo sipeoyo.",
+    "Saya nak buka akaun."
+   ],
+   [
+    "a",
+    "신분증 가져오셨어요?",
+    "sinbunjeung gajyeoosyeosseoyo?",
+    "Ada bawa kad pengenalan?"
+   ],
+   [
+    "u",
+    "네, 여기 있어요.",
+    "ne, yeogi isseoyo.",
+    "Ya, ini dia."
+   ]
+  ]
+ },
+ "cv-6": {
+  "app": "Jurujual",
+  "awak": "Pembeli",
+  "g": [
+   [
+    "a",
+    "찾으시는 거 있으세요?",
+    "chajeusineun geo isseuseyo?",
+    "Cari sesuatu?"
+   ],
+   [
+    "u",
+    "이거 얼마예요?",
+    "igeo eolmayeyo?",
+    "Berapa harga ini?"
+   ],
+   [
+    "a",
+    "삼만 원이에요.",
+    "samman wonieyo.",
+    "Tiga puluh ribu won."
+   ],
+   [
+    "u",
+    "이거 포장해 주세요.",
+    "igeo pojanghae juseyo.",
+    "Tolong bungkuskan ini."
+   ]
+  ]
+ },
+ "cv-7": {
+  "app": "Orang lalu",
+  "awak": "Pelancong",
+  "g": [
+   [
+    "u",
+    "실례합니다. 지하철역이 어디예요?",
+    "sillyehamnida. jihacheollyeogi eodiyeyo?",
+    "Maaf. Di mana stesen subway?"
+   ],
+   [
+    "a",
+    "저기 앞에서 오른쪽으로 가세요.",
+    "jeogi apeseo oreunjjogeuro gaseyo.",
+    "Pergi ke kanan di hadapan sana."
+   ],
+   [
+    "u",
+    "여기서 멀어요?",
+    "yeogiseo meoreoyo?",
+    "Jauh dari sini?"
+   ],
+   [
+    "a",
+    "아니요, 걸어서 오 분이에요.",
+    "aniyo, georeoseo o buniyeyo.",
+    "Tidak, jalan kaki lima minit."
+   ]
+  ]
+ },
+ "cv-8": {
+  "app": "Pemandu teksi",
+  "awak": "Penumpang",
+  "g": [
+   [
+    "a",
+    "어디로 가세요?",
+    "eodiro gaseyo?",
+    "Nak ke mana?"
+   ],
+   [
+    "u",
+    "공항으로 가 주세요.",
+    "gonghangeuro ga juseyo.",
+    "Tolong ke lapangan terbang."
+   ],
+   [
+    "a",
+    "십오 분쯤 걸려요.",
+    "sibo bunjjeum geollyeoyo.",
+    "Ambil masa kira-kira 15 minit."
+   ],
+   [
+    "u",
+    "네, 괜찮아요.",
+    "ne, gwaenchanayo.",
+    "Ya, tak mengapa."
+   ]
+  ]
+ },
+ "cv-9": {
+  "app": "Kawan baharu",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "안녕하세요? 이름이 뭐예요?",
+    "annyeonghaseyo? ireumi mwoyeyo?",
+    "Helo. Siapa nama awak?"
+   ],
+   [
+    "u",
+    "안녕하세요? 저는 아민이에요.",
+    "annyeonghaseyo? jeoneun aminieyo.",
+    "Helo. Saya Amin."
+   ],
+   [
+    "a",
+    "어느 나라 사람이에요?",
+    "eoneu nara saramieyo?",
+    "Awak orang negara mana?"
+   ],
+   [
+    "u",
+    "저는 말레이시아 사람이에요.",
+    "jeoneun malleisia saramieyo.",
+    "Saya orang Malaysia."
+   ]
+  ]
+ },
+ "cv-10": {
+  "app": "Orang yang membantu",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "무슨 일이에요?",
+    "museun irieyo?",
+    "Apa yang berlaku?"
+   ],
+   [
+    "u",
+    "도와 주세요! 친구가 쓰러졌어요.",
+    "dowa juseyo! chinguga sseureojyeosseoyo.",
+    "Tolong! Kawan saya pengsan."
+   ],
+   [
+    "a",
+    "지금 어디예요?",
+    "jigeum eodiyeyo?",
+    "Awak di mana sekarang?"
+   ],
+   [
+    "u",
+    "지하철역 앞이에요.",
+    "jihacheollyeok apieyo.",
+    "Di hadapan stesen subway."
+   ]
+  ]
+ },
+ "cv-11": {
+  "app": "Guru",
+  "awak": "Pelajar",
+  "g": [
+   [
+    "a",
+    "숙제 했어요?",
+    "sukje haesseoyo?",
+    "Dah buat kerja rumah?"
+   ],
+   [
+    "u",
+    "네, 했어요.",
+    "ne, haesseoyo.",
+    "Ya, sudah."
+   ],
+   [
+    "a",
+    "질문 있어요?",
+    "jilmun isseoyo?",
+    "Ada soalan?"
+   ],
+   [
+    "u",
+    "선생님, 다시 말해 주세요.",
+    "seonsaengnim, dasi marae juseyo.",
+    "Cikgu, tolong ulang semula."
+   ]
+  ]
+ },
+ "cv-12": {
+  "app": "Bos",
+  "awak": "Pekerja",
+  "g": [
+   [
+    "a",
+    "보고서 다 썼어요?",
+    "bogoseo da sseosseoyo?",
+    "Dah siap tulis laporan?"
+   ],
+   [
+    "u",
+    "네, 내일까지 보내겠습니다.",
+    "ne, naeilkkaji bonaegesseumnida.",
+    "Ya, saya akan hantar sebelum esok."
+   ],
+   [
+    "a",
+    "오늘 회의는 세 시예요.",
+    "oneul hoeuineun se siyeyo.",
+    "Mesyuarat hari ini pukul tiga."
+   ],
+   [
+    "u",
+    "알겠습니다. 준비하겠습니다.",
+    "algesseumnida. junbihagesseumnida.",
+    "Baik. Saya akan bersedia."
+   ]
+  ]
+ },
+ "cv-13": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "오늘 날씨 어때요?",
+    "oneul nalssi eottaeyo?",
+    "Bagaimana cuaca hari ini?"
+   ],
+   [
+    "u",
+    "아주 더워요.",
+    "aju deowoyo.",
+    "Panas sangat."
+   ],
+   [
+    "a",
+    "내일은 비가 올 거예요.",
+    "naeireun biga ol geoyeyo.",
+    "Esok akan hujan."
+   ],
+   [
+    "u",
+    "그럼 우산을 가져갈게요.",
+    "geureom usaneul gajyeogalgeyo.",
+    "Kalau begitu saya bawa payung."
+   ]
+  ]
+ },
+ "cv-14": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "취미가 뭐예요?",
+    "chwimiga mwoyeyo?",
+    "Apa hobi awak?"
+   ],
+   [
+    "u",
+    "저는 축구를 좋아해요.",
+    "jeoneun chukgureul joahaeyo.",
+    "Saya suka bola sepak."
+   ],
+   [
+    "a",
+    "자주 해요?",
+    "jaju haeyo?",
+    "Selalu main?"
+   ],
+   [
+    "u",
+    "주말마다 해요.",
+    "jumalmada haeyo.",
+    "Setiap hujung minggu."
+   ]
+  ]
+ },
+ "cv-15": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "매운 음식 좋아해요?",
+    "maeun eumsik joahaeyo?",
+    "Suka makanan pedas?"
+   ],
+   [
+    "u",
+    "네, 아주 좋아해요.",
+    "ne, aju joahaeyo.",
+    "Ya, saya sangat suka."
+   ],
+   [
+    "a",
+    "그럼 김치찌개 어때요?",
+    "geureom gimchijjigae eottaeyo?",
+    "Kalau begitu sup kimchi macam mana?"
+   ],
+   [
+    "u",
+    "좋아요. 맛있겠어요!",
+    "joayo. masitgesseoyo!",
+    "Bagus. Nampak sedap!"
+   ]
+  ]
+ },
+ "cv-16": {
+  "app": "Tuan rumah",
+  "awak": "Tetamu",
+  "g": [
+   [
+    "a",
+    "방이 어때요?",
+    "bangi eottaeyo?",
+    "Bilik ini macam mana?"
+   ],
+   [
+    "u",
+    "깨끗하고 넓어요.",
+    "kkaekkeutago neolbeoyo.",
+    "Bersih dan luas."
+   ],
+   [
+    "a",
+    "화장실은 저기에 있어요.",
+    "hwajangsireun jeogie isseoyo.",
+    "Tandas ada di sana."
+   ],
+   [
+    "u",
+    "네, 감사합니다.",
+    "ne, gamsahamnida.",
+    "Baik, terima kasih."
+   ]
+  ]
+ },
+ "cv-17": {
+  "app": "Ahli keluarga Minsu",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "여보세요?",
+    "yeoboseyo?",
+    "Helo?"
+   ],
+   [
+    "u",
+    "여보세요? 민수 씨 있어요?",
+    "yeoboseyo? minsu ssi isseoyo?",
+    "Helo? Minsu ada?"
+   ],
+   [
+    "a",
+    "지금 없어요. 누구세요?",
+    "jigeum eopseoyo. nuguseyo?",
+    "Dia tiada sekarang. Siapa ini?"
+   ],
+   [
+    "u",
+    "저는 아민이에요. 나중에 다시 전화할게요.",
+    "jeoneun aminieyo. najunge dasi jeonhwahalgeyo.",
+    "Saya Amin. Nanti saya telefon semula."
+   ]
+  ]
+ },
+ "cv-18": {
+  "app": "Tuan rumah parti",
+  "awak": "Tetamu",
+  "g": [
+   [
+    "a",
+    "생일 축하해요!",
+    "saengil chukahaeyo!",
+    "Selamat hari jadi!"
+   ],
+   [
+    "u",
+    "감사합니다. 와 주셔서 고마워요.",
+    "gamsahamnida. wa jusyeoseo gomawoyo.",
+    "Terima kasih. Terima kasih sudah datang."
+   ],
+   [
+    "a",
+    "케이크 드세요.",
+    "keikeu deuseyo.",
+    "Silakan makan kek."
+   ],
+   [
+    "u",
+    "네, 잘 먹겠습니다.",
+    "ne, jal meokgesseumnida.",
+    "Ya, selamat makan."
+   ]
+  ]
+ },
+ "cv-19": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "어디로 여행 가요?",
+    "eodiro yeohaeng gayo?",
+    "Nak melancong ke mana?"
+   ],
+   [
+    "u",
+    "제주도에 가요.",
+    "jejudoe gayo.",
+    "Saya pergi ke Jeju."
+   ],
+   [
+    "a",
+    "얼마 동안 있어요?",
+    "eolma dongan isseoyo?",
+    "Berapa lama di sana?"
+   ],
+   [
+    "u",
+    "삼 박 사 일이에요.",
+    "sam bak sa irieyo.",
+    "Tiga malam empat hari."
+   ]
+  ]
+ },
+ "cv-20": {
+  "app": "Pegawai imigresen",
+  "awak": "Pelancong",
+  "g": [
+   [
+    "a",
+    "여권을 보여 주세요.",
+    "yeogwoneul boyeo juseyo.",
+    "Sila tunjuk pasport."
+   ],
+   [
+    "u",
+    "여기 있어요.",
+    "yeogi isseoyo.",
+    "Ini dia."
+   ],
+   [
+    "a",
+    "한국에 왜 오셨어요?",
+    "hanguge wae osyeosseoyo?",
+    "Kenapa datang ke Korea?"
+   ],
+   [
+    "u",
+    "여행하러 왔어요.",
+    "yeohaenghareo wasseoyo.",
+    "Saya datang melancong."
+   ]
+  ]
+ },
+ "cv-21": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "고향이 어디예요?",
+    "gohyangi eodiyeyo?",
+    "Di mana kampung awak?"
+   ],
+   [
+    "u",
+    "제 고향은 페낭이에요.",
+    "je gohyangeun penangieyo.",
+    "Kampung saya di Penang."
+   ],
+   [
+    "a",
+    "거기는 어때요?",
+    "geogineun eottaeyo?",
+    "Macam mana di sana?"
+   ],
+   [
+    "u",
+    "음식이 맛있고 사람들이 친절해요.",
+    "eumsigi masitgo saramdeuri chinjeolhaeyo.",
+    "Makanannya sedap dan orangnya ramah."
+   ]
+  ]
+ },
+ "cv-22": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "내일 날씨 알아요?",
+    "naeil nalssi arayo?",
+    "Tahu cuaca esok?"
+   ],
+   [
+    "u",
+    "아니요, 몰라요. 비가 와요?",
+    "aniyo, mollayo. biga wayo?",
+    "Tidak tahu. Hujan ke?"
+   ],
+   [
+    "a",
+    "네, 오후에 비가 와요.",
+    "ne, ohue biga wayo.",
+    "Ya, hujan pada waktu petang."
+   ],
+   [
+    "u",
+    "알려 줘서 고마워요.",
+    "allyeo jwoseo gomawoyo.",
+    "Terima kasih sebab beritahu."
+   ]
+  ]
+ },
+ "cv-23": {
+  "app": "Jiran",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "새 집은 어때요?",
+    "sae jibeun eottaeyo?",
+    "Rumah baharu macam mana?"
+   ],
+   [
+    "u",
+    "정말 마음에 들어요.",
+    "jeongmal maeume deureoyo.",
+    "Saya betul-betul suka."
+   ],
+   [
+    "a",
+    "이사는 언제 했어요?",
+    "isaneun eonje haesseoyo?",
+    "Bila awak pindah?"
+   ],
+   [
+    "u",
+    "지난주에 했어요.",
+    "jinanjue haesseoyo.",
+    "Minggu lepas."
+   ]
+  ]
+ },
+ "cv-24": {
+  "app": "Kawan baharu",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "만나서 반가워요.",
+    "mannaseo bangawoyo.",
+    "Gembira berjumpa awak."
+   ],
+   [
+    "u",
+    "저도 만나서 반가워요.",
+    "jeodo mannaseo bangawoyo.",
+    "Saya pun gembira."
+   ],
+   [
+    "a",
+    "같이 커피 마실래요?",
+    "gachi keopi masillaeyo?",
+    "Nak minum kopi sama-sama?"
+   ],
+   [
+    "u",
+    "좋아요. 같이 가요!",
+    "joayo. gachi gayo!",
+    "Boleh. Jom pergi!"
+   ]
+  ]
+ },
+ "cv-25": {
+  "app": "Penduduk tempatan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "이 도시는 처음이에요?",
+    "i dosineun cheoeumieyo?",
+    "Ini kali pertama di bandar ini?"
+   ],
+   [
+    "u",
+    "네, 처음이에요.",
+    "ne, cheoeumieyo.",
+    "Ya, kali pertama."
+   ],
+   [
+    "a",
+    "어디에 가고 싶어요?",
+    "eodie gago sipeoyo?",
+    "Nak pergi ke mana?"
+   ],
+   [
+    "u",
+    "시장에 가고 싶어요.",
+    "sijange gago sipeoyo.",
+    "Saya nak ke pasar."
+   ]
+  ]
+ },
+ "cv-26": {
+  "app": "Ahli keluarga",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "집에 오니까 어때요?",
+    "jibe onikka eottaeyo?",
+    "Bila sampai rumah, rasa macam mana?"
+   ],
+   [
+    "u",
+    "편하고 좋아요.",
+    "pyeonhago joayo.",
+    "Selesa dan best."
+   ],
+   [
+    "a",
+    "저녁은 먹었어요?",
+    "jeonyeogeun meogeosseoyo?",
+    "Dah makan malam?"
+   ],
+   [
+    "u",
+    "아직 안 먹었어요.",
+    "ajik an meogeosseoyo.",
+    "Belum makan lagi."
+   ]
+  ]
+ },
+ "cv-27": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "콘서트 어땠어요?",
+    "konseoteu eotteosseoyo?",
+    "Konsert macam mana?"
+   ],
+   [
+    "u",
+    "정말 재미있었어요!",
+    "jeongmal jaemiisseosseoyo!",
+    "Seronok sangat!"
+   ],
+   [
+    "a",
+    "어느 노래가 제일 좋았어요?",
+    "eoneu noraega jeil joasseoyo?",
+    "Lagu mana paling best?"
+   ],
+   [
+    "u",
+    "마지막 노래가 제일 좋았어요.",
+    "majimak noraega jeil joasseoyo.",
+    "Lagu terakhir paling best."
+   ]
+  ]
+ },
+ "cv-28": {
+  "app": "Juruwang tiket",
+  "awak": "Penonton",
+  "g": [
+   [
+    "a",
+    "어떤 영화를 보고 싶어요?",
+    "eotteon yeonghwareul bogo sipeoyo?",
+    "Nak tengok filem apa?"
+   ],
+   [
+    "u",
+    "이 영화 표 두 장 주세요.",
+    "i yeonghwa pyo du jang juseyo.",
+    "Tolong dua tiket filem ini."
+   ],
+   [
+    "a",
+    "몇 시 영화로 드릴까요?",
+    "myeot si yeonghwaro deurilkkayo?",
+    "Nak tayangan pukul berapa?"
+   ],
+   [
+    "u",
+    "일곱 시로 주세요.",
+    "ilgop siro juseyo.",
+    "Tolong yang pukul tujuh."
+   ]
+  ]
+ },
+ "cv-29": {
+  "app": "Pustakawan",
+  "awak": "Pelajar",
+  "g": [
+   [
+    "a",
+    "도서관 카드 있어요?",
+    "doseogwan kadeu isseoyo?",
+    "Ada kad perpustakaan?"
+   ],
+   [
+    "u",
+    "네, 책을 빌리고 싶어요.",
+    "ne, chaegeul billigo sipeoyo.",
+    "Ya, saya nak pinjam buku."
+   ],
+   [
+    "a",
+    "일주일 후에 반납하세요.",
+    "iljuil hue bannapaseyo.",
+    "Sila pulangkan selepas seminggu."
+   ],
+   [
+    "u",
+    "네, 알겠습니다.",
+    "ne, algesseumnida.",
+    "Ya, baik."
+   ]
+  ]
+ },
+ "cv-30": {
+  "app": "Pemandu bas",
+  "awak": "Penumpang",
+  "g": [
+   [
+    "a",
+    "어디에서 내리세요?",
+    "eodieseo naeriseyo?",
+    "Nak turun di mana?"
+   ],
+   [
+    "u",
+    "서울역에서 내려요.",
+    "seoulyeogeseo naeryeoyo.",
+    "Saya turun di Stesen Seoul."
+   ],
+   [
+    "a",
+    "다음 정거장이에요.",
+    "daeum jeonggeojangieyo.",
+    "Perhentian seterusnya."
+   ],
+   [
+    "u",
+    "네, 알려 주셔서 감사합니다.",
+    "ne, allyeo jusyeoseo gamsahamnida.",
+    "Ya, terima kasih sebab beritahu."
+   ]
+  ]
+ },
+ "cv-31": {
+  "app": "Juruwang",
+  "awak": "Pelanggan",
+  "g": [
+   [
+    "a",
+    "봉투 필요하세요?",
+    "bongtu piryohaseyo?",
+    "Perlukan beg?"
+   ],
+   [
+    "u",
+    "네, 하나 주세요.",
+    "ne, hana juseyo.",
+    "Ya, tolong satu."
+   ],
+   [
+    "a",
+    "포인트 카드 있으세요?",
+    "pointeu kadeu isseuseyo?",
+    "Ada kad mata ganjaran?"
+   ],
+   [
+    "u",
+    "아니요, 없어요.",
+    "aniyo, eopseoyo.",
+    "Tidak, tiada."
+   ]
+  ]
+ },
+ "cv-32": {
+  "app": "Doktor",
+  "awak": "Pesakit",
+  "g": [
+   [
+    "a",
+    "요즘 잘 자요?",
+    "yojeum jal jayo?",
+    "Sekarang ni tidur nyenyak?"
+   ],
+   [
+    "u",
+    "아니요, 잠을 잘 못 자요.",
+    "aniyo, jameul jal mot jayo.",
+    "Tidak, saya susah tidur."
+   ],
+   [
+    "a",
+    "운동을 자주 하세요?",
+    "undongeul jaju haseyo?",
+    "Selalu bersenam?"
+   ],
+   [
+    "u",
+    "일주일에 두 번 해요.",
+    "iljuire du beon haeyo.",
+    "Dua kali seminggu."
+   ]
+  ]
+ },
+ "cv-33": {
+  "app": "Senior kampus",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "무슨 과예요?",
+    "museun gwayeyo?",
+    "Jurusan apa?"
+   ],
+   [
+    "u",
+    "저는 경영학과예요.",
+    "jeoneun gyeongyeonghakgwayeyo.",
+    "Saya jurusan pengurusan."
+   ],
+   [
+    "a",
+    "수업은 어때요?",
+    "sueobeun eottaeyo?",
+    "Kelas macam mana?"
+   ],
+   [
+    "u",
+    "어렵지만 재미있어요.",
+    "eoryeopjiman jaemiisseoyo.",
+    "Susah tetapi seronok."
+   ]
+  ]
+ },
+ "cv-34": {
+  "app": "Jurujual",
+  "awak": "Pelanggan",
+  "g": [
+   [
+    "a",
+    "어떤 사이즈 신으세요?",
+    "eotteon saijeu sineuseyo?",
+    "Saiz berapa awak pakai?"
+   ],
+   [
+    "u",
+    "이백오십 사이즈요.",
+    "ibaegosip saijeuyo.",
+    "Saiz 250."
+   ],
+   [
+    "a",
+    "신어 보세요.",
+    "sineo boseyo.",
+    "Cuba pakai."
+   ],
+   [
+    "u",
+    "딱 맞아요. 이걸로 주세요.",
+    "ttak majayo. igeollo juseyo.",
+    "Muat sangat. Saya ambil yang ini."
+   ]
+  ]
+ },
+ "cv-35": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "수영할 줄 알아요?",
+    "suyeonghal jul arayo?",
+    "Pandai berenang?"
+   ],
+   [
+    "u",
+    "네, 조금 할 수 있어요.",
+    "ne, jogeum hal su isseoyo.",
+    "Ya, boleh sedikit."
+   ],
+   [
+    "a",
+    "같이 수영하러 갈래요?",
+    "gachi suyeonghareo gallaeyo?",
+    "Nak pergi berenang sama-sama?"
+   ],
+   [
+    "u",
+    "좋아요. 언제 가요?",
+    "joayo. eonje gayo?",
+    "Boleh. Bila pergi?"
+   ]
+  ]
+ },
+ "cv-36": {
+  "app": "Penyelia",
+  "awak": "Pekerja baharu",
+  "g": [
+   [
+    "a",
+    "첫 출근 어때요?",
+    "cheot chulgeun eottaeyo?",
+    "Hari pertama bekerja macam mana?"
+   ],
+   [
+    "u",
+    "조금 떨려요.",
+    "jogeum tteollyeoyo.",
+    "Agak gementar."
+   ],
+   [
+    "a",
+    "걱정하지 마세요. 잘할 수 있어요.",
+    "geokjeonghaji maseyo. jalhal su isseoyo.",
+    "Jangan risau. Awak boleh buat."
+   ],
+   [
+    "u",
+    "열심히 하겠습니다.",
+    "yeolsimhi hagesseumnida.",
+    "Saya akan berusaha bersungguh-sungguh."
+   ]
+  ]
+ },
+ "cv-37": {
+  "app": "Guru",
+  "awak": "Pelajar",
+  "g": [
+   [
+    "a",
+    "추석 잘 보내세요!",
+    "chuseok jal bonaeseyo!",
+    "Selamat menyambut Chuseok!"
+   ],
+   [
+    "u",
+    "감사합니다. 선생님도요.",
+    "gamsahamnida. seonsaengnimdoyo.",
+    "Terima kasih. Cikgu pun sama."
+   ],
+   [
+    "a",
+    "송편 드셔 보셨어요?",
+    "songpyeon deusyeo bosyeosseoyo?",
+    "Pernah makan songpyeon?"
+   ],
+   [
+    "u",
+    "아니요, 처음이에요. 먹어 볼게요.",
+    "aniyo, cheoeumieyo. meogeo bolgeyo.",
+    "Belum, kali pertama. Saya akan cuba."
+   ]
+  ]
+ },
+ "cv-38": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "주말에 뭐 해요?",
+    "jumare mwo haeyo?",
+    "Hujung minggu buat apa?"
+   ],
+   [
+    "u",
+    "봉사활동을 해요.",
+    "bongsahwaldongeul haeyo.",
+    "Saya buat kerja sukarela."
+   ],
+   [
+    "a",
+    "정말 좋은 일이에요!",
+    "jeongmal joeun irieyo!",
+    "Kerja yang sangat baik!"
+   ],
+   [
+    "u",
+    "같이 갈래요?",
+    "gachi gallaeyo?",
+    "Nak pergi sekali?"
+   ]
+  ]
+ },
+ "cv-39": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "커피 좋아해요, 차 좋아해요?",
+    "keopi joahaeyo, cha joahaeyo?",
+    "Suka kopi atau teh?"
+   ],
+   [
+    "u",
+    "저는 차를 더 좋아해요.",
+    "jeoneun chareul deo joahaeyo.",
+    "Saya lebih suka teh."
+   ],
+   [
+    "a",
+    "왜요?",
+    "waeyo?",
+    "Kenapa?"
+   ],
+   [
+    "u",
+    "커피는 너무 써요.",
+    "keopineun neomu sseoyo.",
+    "Kopi terlalu pahit."
+   ]
+  ]
+ },
+ "cv-40": {
+  "app": "Pelayan",
+  "awak": "Pelanggan",
+  "g": [
+   [
+    "a",
+    "고기는 몇 인분 드릴까요?",
+    "gogineun myeot inbun deurilkkayo?",
+    "Berapa hidangan daging?"
+   ],
+   [
+    "u",
+    "삼겹살 이 인분 주세요.",
+    "samgyeopsal i inbun juseyo.",
+    "Dua hidangan samgyeopsal."
+   ],
+   [
+    "a",
+    "음료는요?",
+    "eumnyoneunyo?",
+    "Minuman?"
+   ],
+   [
+    "u",
+    "콜라 한 병 주세요.",
+    "kolla han byeong juseyo.",
+    "Tolong satu botol kola."
+   ]
+  ]
+ },
+ "cv-41": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "무슨 게임 좋아해요?",
+    "museun geim joahaeyo?",
+    "Suka main game apa?"
+   ],
+   [
+    "u",
+    "저는 모바일 게임을 좋아해요.",
+    "jeoneun mobail geimeul joahaeyo.",
+    "Saya suka game mudah alih."
+   ],
+   [
+    "a",
+    "같이 할래요?",
+    "gachi hallaeyo?",
+    "Nak main sekali?"
+   ],
+   [
+    "u",
+    "좋아요. 제가 이길 거예요!",
+    "joayo. jega igil geoyeyo!",
+    "Boleh. Saya akan menang!"
+   ]
+  ]
+ },
+ "cv-42": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "어느 나라를 응원해요?",
+    "eoneu nareul eungwonhaeyo?",
+    "Awak sokong negara mana?"
+   ],
+   [
+    "u",
+    "말레이시아를 응원해요.",
+    "malleisiareul eungwonhaeyo.",
+    "Saya sokong Malaysia."
+   ],
+   [
+    "a",
+    "어떤 경기를 좋아해요?",
+    "eotteon gyeonggireul joahaeyo?",
+    "Suka pertandingan apa?"
+   ],
+   [
+    "u",
+    "배드민턴을 제일 좋아해요.",
+    "baedeuminteoneul jeil joahaeyo.",
+    "Saya paling suka badminton."
+   ]
+  ]
+ },
+ "cv-43": {
+  "app": "Kawan",
+  "awak": "Awak",
+  "g": [
+   [
+    "a",
+    "보통 몇 시에 일어나요?",
+    "botong myeot sie ireonayo?",
+    "Biasanya bangun pukul berapa?"
+   ],
+   [
+    "u",
+    "여섯 시에 일어나요.",
+    "yeoseot sie ireonayo.",
+    "Saya bangun pukul enam."
+   ],
+   [
+    "a",
+    "아침에 뭐 해요?",
+    "achime mwo haeyo?",
+    "Pagi buat apa?"
+   ],
+   [
+    "u",
+    "운동하고 아침을 먹어요.",
+    "undonghago achimeul meogeoyo.",
+    "Bersenam dan makan sarapan."
+   ]
+  ]
+ },
+ "cv-44": {
+  "app": "Juruwang",
+  "awak": "Pelanggan",
+  "g": [
+   [
+    "a",
+    "데워 드릴까요?",
+    "dewo deurilkkayo?",
+    "Nak saya panaskan?"
+   ],
+   [
+    "u",
+    "네, 데워 주세요.",
+    "ne, dewo juseyo.",
+    "Ya, tolong panaskan."
+   ],
+   [
+    "a",
+    "이천오백 원이에요.",
+    "icheon obaek wonieyo.",
+    "2,500 won."
+   ],
+   [
+    "u",
+    "카드로 계산할게요.",
+    "kadeuro gyesanhalgeyo.",
+    "Saya bayar dengan kad."
+   ]
+  ]
+ }
+};
+
 /* ================= STATE & LOGIK APLIKASI ================= */
 const KEY = 'hangul-master-navy-v1';
 const defaultState = {
@@ -1610,6 +3226,10 @@ const defaultState = {
   jawab: 0,
   selesai: {},
   selesaiDengar: {},
+  srs: {},
+  tulis: {},
+  rp: {},
+  rpTahap: 1,
   audio: true,
   lastDay: '',
   lastScreen: 'scr-onboard'
@@ -1624,18 +3244,23 @@ let curQuizIdx = 0;
 let quizNyawa = 3;
 let quizBetul = 0;
 let modKuiz = 'biasa';
+let quizKuasai = 0;
 let timerKuiz = null;
 let pilihOpsi = null;
 let curWrIdx = 0;
 let curLsIdx = 0;
 let audioBusy = false;
 
+function salinanDefault() {
+  return JSON.parse(JSON.stringify(defaultState));
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState);
+    return raw ? Object.assign(salinanDefault(), JSON.parse(raw)) : salinanDefault();
   } catch (e) {
-    return Object.assign({}, defaultState);
+    return salinanDefault();
   }
 }
 
@@ -1769,6 +3394,8 @@ const dockScreens = ['scr-home', 'scr-levels', 'scr-words', 'scr-profil'];
 
 function bukaSkim(id) {
   if (id !== 'scr-quiz') clearTimeout(timerKuiz);
+  if (id !== 'scr-writing' && typeof wr !== 'undefined') clearInterval(wr.timerDemo);
+  if (id !== 'scr-roleplay' && typeof RP !== 'undefined' && RP) rpHenti();
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const target = document.getElementById(id);
   if (target) { target.classList.add('active'); target.scrollTop = 0; }
@@ -1801,6 +3428,7 @@ function kemasKiniHUD() {
   document.getElementById('hud-xp').textContent = S.xp + ' XP';
   document.getElementById('hud-streak').textContent = S.streak + ' Hari';
   document.getElementById('home-greet').textContent = 'Hai, ' + S.nama.split(' ')[0] + '!';
+  kemasKiniUlang();
 }
 
 /* Render Senarai */
@@ -1896,7 +3524,7 @@ function renderConvList(list) {
         </div>
         <div>
           <div style="font-weight:800;font-size:15px;color:var(--nv);">${cv.title}</div>
-          <div style="font-size:12px;font-weight:700;color:#475569;">${cv.items.length} dialog · ${cv.desc}</div>
+          <div style="font-size:12px;font-weight:700;color:#475569;">${cv.items.length} dialog · ${cv.desc}${rpLabel(cv.id)}</div>
         </div>
       </div>
       <span class="ms">chevron_right</span>
@@ -1958,6 +3586,7 @@ function paparKadStudy() {
   document.getElementById('st-desc').textContent = it.desc;
   document.getElementById('st-stroke').textContent = it.stroke || curModul.data.title;
 
+  document.getElementById('btn-rp').style.display = (curModul.data.id && rolePlayData[curModul.data.id]) ? '' : 'none';
   document.getElementById('btn-st-prev').disabled = curStudyIdx === 0;
   document.getElementById('btn-st-next').disabled = curStudyIdx === items.length - 1;
 }
@@ -1970,6 +3599,96 @@ function gerakStudy(dir) {
 
 function bunyiStudy() {
   speakKo(curModul.data.items[curStudyIdx].char);
+}
+
+/* ================= ULANG KAJI BERJARAK (Leitner) ================= */
+const SRS_JARAK = [1, 3, 7, 14, 30]; // hari bagi setiap kotak
+const SRS_SAIZ_SESI = 10;
+
+function kunciSrs(it) { return it.char + '|' + it.desc; }
+
+function tambahHari(tarikh, n) {
+  const d = new Date(tarikh + 'T00:00:00');
+  d.setDate(d.getDate() + n);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function srsCatatSalah(it) {
+  if (!S.srs) S.srs = {};
+  const k = kunciSrs(it);
+  const lama = S.srs[k];
+  S.srs[k] = { char: it.char, rumi: it.rumi, desc: it.desc, box: 0, due: hariIni(), salah: (lama ? lama.salah : 0) + 1 };
+}
+
+/* Dipanggil dalam sesi ulang kaji. percubaanPertama = tiada salah lagi pada soalan ini */
+function srsKemasKini(it, betul, percubaanPertama) {
+  const k = kunciSrs(it);
+  const e = S.srs && S.srs[k];
+  if (!e) return null;
+  if (!betul) {
+    e.box = 0;
+    e.due = hariIni();
+    e.salah++;
+    return 'salah';
+  }
+  if (!percubaanPertama) {
+    e.box = 0;
+    e.due = tambahHari(hariIni(), SRS_JARAK[0]);
+    return 'ulang';
+  }
+  if (e.box >= SRS_JARAK.length - 1) {
+    delete S.srs[k];
+    return 'kuasai';
+  }
+  e.due = tambahHari(hariIni(), SRS_JARAK[e.box]);
+  e.box++;
+  return 'naik';
+}
+
+function srsDue() {
+  const hari = hariIni();
+  return Object.values(S.srs || {}).filter(e => e.due <= hari).sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : a.box - b.box);
+}
+
+function kemasKiniUlang() {
+  const el = document.getElementById('srs-info');
+  if (!el) return;
+  const jumlah = Object.keys(S.srs || {}).length;
+  const due = srsDue().length;
+  document.getElementById('srs-lencana').textContent = due;
+  document.getElementById('srs-lencana').style.display = due > 0 ? 'inline-flex' : 'none';
+  if (due > 0) {
+    el.textContent = `${due} kata perlu diulang kaji hari ini`;
+  } else if (jumlah > 0) {
+    const seterusnya = Object.values(S.srs).map(e => e.due).sort()[0];
+    el.textContent = `Semua siap hari ini. ${jumlah} kata dalam jadual, seterusnya ${seterusnya}`;
+  } else {
+    el.textContent = 'Kata yang awak jawab salah dalam kuiz akan muncul di sini';
+  }
+}
+
+function mulaUlangKaji() {
+  const due = srsDue();
+  if (!due.length) {
+    toast(Object.keys(S.srs || {}).length ? 'Tiada kata perlu diulang hari ini. Bagus!' : 'Belum ada kata untuk diulang kaji. Cuba kuiz dahulu');
+    return;
+  }
+  modKuiz = 'ulang';
+  clearTimeout(timerKuiz);
+  curModul = { key: 'ulang', data: { items: allWords }, back: 'scr-home', badge: '' };
+  curQuiz = due.slice(0, SRS_SAIZ_SESI).map(e => ({ char: e.char, rumi: e.rumi, desc: e.desc }));
+  curQuizIdx = 0;
+  quizNyawa = 3;
+  quizBetul = 0;
+  quizKuasai = 0;
+  paparSoalanKuiz();
+  bukaSkim('scr-quiz');
+  bunyiKuiz();
+}
+
+function tutupKuiz() {
+  clearTimeout(timerKuiz);
+  bukaSkim(modKuiz === 'ulang' ? 'scr-home' : 'scr-study');
 }
 
 /* Kuiz 10 Soalan Rawak */
@@ -2009,7 +3728,7 @@ function paparSoalanKuiz() {
   pilihOpsi = null;
   const item = curQuiz[curQuizIdx];
   document.getElementById('qz-header').textContent = `Soalan ${curQuizIdx + 1}/${curQuiz.length}`;
-  document.getElementById('qz-nyawa').textContent = quizNyawa;
+  document.getElementById('qz-nyawa').textContent = modKuiz === 'ulang' ? '∞' : quizNyawa;
   document.getElementById('qz-bar').style.width = `${((curQuizIdx + 1) / curQuiz.length) * 100}%`;
 
   const em = visualEmojiMap[item.char] ? visualEmojiMap[item.char] + ' ' : '';
@@ -2026,7 +3745,7 @@ function paparSoalanKuiz() {
     sEl.style.fontSize = item.char.length > 10 ? '22px' : '32px';
     sEl.style.cursor = '';
     sEl.onclick = null;
-    arahanEl.textContent = 'Pilih maksud atau sebutan yang tepat';
+    arahanEl.textContent = modKuiz === 'ulang' ? 'Ulang kaji: pilih maksud yang tepat' : 'Pilih maksud atau sebutan yang tepat';
   }
 
   // Jana 4 pilihan jawapan
@@ -2084,10 +3803,20 @@ function semakJawapan() {
     quizBetul++;
     S.xp += 15;
     btns.forEach(b => { if (b.dataset.val === betulTeks) b.classList.add('betul'); });
+    if (modKuiz === 'ulang') {
+      const hasil = srsKemasKini(item, true, !item._cuba);
+      if (hasil === 'kuasai') quizKuasai++;
+    }
     toast('Betul! +15 XP 🎉');
     konfeti();
   } else {
-    quizNyawa--;
+    if (modKuiz === 'ulang') {
+      const hasil = srsKemasKini(item, false, !item._cuba);
+      if (!item._cuba) curQuiz.push({ char: item.char, rumi: item.rumi, desc: item.desc, _cuba: true });
+    } else {
+      quizNyawa--;
+      srsCatatSalah(item);
+    }
     btns.forEach(b => {
       if (b.dataset.val === pilihOpsi) b.classList.add('salah');
       if (b.dataset.val === betulTeks) b.classList.add('betul');
@@ -2109,7 +3838,17 @@ function semakJawapan() {
   }, 1100);
 }
 
+function tamatUlangKaji() {
+  S.minit += 2;
+  saveState();
+  const baki = srsDue().length;
+  toast(`Ulang kaji siap! ${quizBetul} betul${quizKuasai ? `, ${quizKuasai} kata dikuasai 🎉` : ''}${baki ? `. ${baki} lagi menunggu` : ''}`);
+  konfeti();
+  bukaSkim('scr-home');
+}
+
 function tamatKuiz(habisNyawa) {
+  if (modKuiz === 'ulang') { tamatUlangKaji(); return; }
   const jumlah = curQuiz.length;
   const lulus = !habisNyawa && quizBetul / jumlah >= 0.6;
   S.minit += 2;
@@ -2138,17 +3877,774 @@ function bunyiKuiz() {
   speakKo(curQuiz[curQuizIdx].char);
 }
 
-/* Writing Lab & Kanvas */
-let canvas, ctx, melukis = false;
+/* ================= LATIHAN PERBUALAN (BERLAKON & BERTUTUR) ================= */
+let RP = null;
+const RP_LULUS = 0.6;
+const RP_HEBAT = 0.85;
+
+function esc(t) {
+  return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+function rpLabel(id) {
+  if (!rolePlayData[id]) return '';
+  const k = S.rp && S.rp[id] ? Object.keys(S.rp[id]).map(Number) : [];
+  return k.length ? ` · 🎤 Tahap ${Math.max(...k)}` : ' · 🎤 Berlakon';
+}
+
+/* Persamaan Hangul (peringkat jamo) antara sebutan sasaran dan apa yang didengar, 0 hingga 1 */
+function rpJamo(t) {
+  const out = [];
+  String(t).replace(/[\s.,?!~'"“”‘’·…\-]/g, '').toLowerCase().split('').forEach(ch => {
+    const c = ch.charCodeAt(0);
+    if (c >= 0xAC00 && c <= 0xD7A3) {
+      const n = c - 0xAC00;
+      out.push(Math.floor(n / 588), 100 + Math.floor((n % 588) / 28));
+      if (n % 28) out.push(200 + (n % 28));
+    } else {
+      out.push(1000 + c);
+    }
+  });
+  return out;
+}
+
+function rpPersamaan(sasar, dengar) {
+  const a = rpJamo(sasar), b = rpJamo(dengar);
+  if (!a.length || !b.length) return 0;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return Math.max(0, 1 - prev[b.length] / Math.max(a.length, b.length));
+}
+
+function rpAdaMik() {
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+
+function bukaRP() {
+  const id = curModul && curModul.data && curModul.data.id;
+  const d = rolePlayData[id];
+  if (!d) { toast('Latihan perbualan belum ada untuk situasi ini'); return; }
+  RP = {
+    id, d, i: 0, tahap: S.rpTahap || 1, fasa: 'app', sejarah: [],
+    skor: {}, sendiri: {}, dengar: false, rec: null,
+    tunjukRumi: false, tunjukKo: false, heard: '', sk: 0, mesej: '',
+    jumlahAwak: d.g.filter(t => t[0] === 'u').length
+  };
+  bukaSkim('scr-roleplay');
+  rpMasuk();
+}
+
+function tutupRP() {
+  rpHenti();
+  bukaSkim('scr-study');
+  if (document.getElementById('list-conv')) tapisConv();
+}
+
+function rpHenti() {
+  if (!RP) return;
+  try { if (RP.rec) RP.rec.abort(); } catch (e) {}
+  RP.dengar = false;
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+}
+
+function rpGiliran() { return RP.d.g[RP.i]; }
+
+function rpMasuk() {
+  RP.heard = ''; RP.sk = 0; RP.mesej = ''; RP.tunjukRumi = false; RP.tunjukKo = false; RP.tunjukApp = false; RP.dengar = false;
+  const t = rpGiliran();
+  if (t[0] === 'a') {
+    RP.fasa = 'app';
+    RP.sejarah.push({ p: 'a', ko: t[1], rumi: t[2], ms: t[3] });
+    speakKo(t[1]);
+  } else {
+    RP.fasa = 'awak';
+  }
+  rpRender();
+}
+
+function rpDengarSemula() {
+  if (RP && RP.fasa !== 'tamat') speakKo(rpGiliran()[1]);
+}
+
+function rpGelembung(t, nota) {
+  const app = t.p === 'a';
+  const rumiTampil = !app || RP.tahap === 1 || (t.lama && !t.tanpaRumi);
+  return `<div class="gel ${app ? 'app' : 'awak'}">
+    <span class="gp">${esc(app ? RP.d.app : RP.d.awak + ' (awak)')}</span>
+    ${t.sembunyi ? `<span class="gk" style="font-size:15px;color:#64748B;">🔊 Dengar dan cuba fahami…</span>` : `<span class="gk">${esc(t.ko)}</span>`}
+    ${rumiTampil && !t.sembunyi ? `<span class="gr">${esc(t.rumi)}</span>` : ''}
+    <span class="gm">${esc(t.ms)}</span>
+    ${nota ? `<span class="gm" style="margin-top:2px;">${nota}</span>` : ''}
+  </div>`;
+}
+
+function rpRender() {
+  const total = RP.d.g.length;
+  document.getElementById('rp-kira').textContent = RP.fasa === 'tamat' ? 'Tamat!' : `Giliran ${RP.i + 1}/${total}`;
+  document.getElementById('rp-peranan').innerHTML = `Pasangan: <b>${esc(RP.d.app)}</b> (app) · Awak: <b>${esc(RP.d.awak)}</b>`;
+  const nama = ['1 · Ikut baca', '2 · Tanpa rumi', '3 · Dari ingatan'];
+  document.getElementById('rp-tahap').innerHTML = nama.map((n, k) =>
+    `<button class="tb ${RP.tahap === k + 1 ? '' : 'pt'} sm" style="font-size:12px;padding:6px 4px;" onclick="rpPilihTahap(${k + 1})">${n}${S.rp && S.rp[RP.id] && S.rp[RP.id][k + 1] ? ' ✓' : ''}</button>`).join('');
+
+  document.getElementById('rp-sembang').innerHTML = RP.sejarah.map((t, idx) => {
+    let nota = '';
+    if (t.p === 'u') {
+      if (t.sendiri) nota = '✓ Disebut (dilaporkan sendiri)';
+      else if (t.sk >= RP_HEBAT) nota = '⭐ Hebat! Sebutan jelas';
+      else if (t.sk >= RP_LULUS) nota = '👍 Hampir tepat';
+      else nota = '🔁 Perlu diulang';
+    }
+    const semasa = RP.fasa === 'app' && !RP.tunjukApp && t.p === 'a' && idx === RP.sejarah.length - 1;
+    return rpGelembung({ ...t, lama: true, sembunyi: semasa && RP.tahap === 3, tanpaRumi: semasa && RP.tahap >= 2 }, nota);
+  }).join('');
+
+  const aksi = document.getElementById('rp-aksi');
+  if (RP.fasa === 'app') aksi.innerHTML = rpAksiApp();
+  else if (RP.fasa === 'awak') aksi.innerHTML = rpAksiAwak();
+  else if (RP.fasa === 'hasil') aksi.innerHTML = rpAksiHasil();
+  else aksi.innerHTML = rpAksiTamat();
+
+  try { const scr = document.getElementById('scr-roleplay'); scr.scrollTop = scr.scrollHeight; } catch (e) {}
+}
+
+function rpAksiApp() {
+  const akhir = RP.i + 1 >= RP.d.g.length;
+  return `<span class="mn" style="color:#64748B;">${esc(RP.d.app)} bercakap. ${RP.tahap >= 2 && !RP.tunjukApp ? (RP.tahap === 3 ? 'Dengar dan fahami (teks tersembunyi).' : 'Dengar dan fahami (tanpa rumi).') : 'Dengar dan fahami.'}</span>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="tb pt sm" onclick="rpDengarSemula()"><span class="ms">volume_up</span> Dengar semula</button>
+      <button class="tb sm" onclick="rpLanjutApp()">${akhir ? 'Selesai' : 'Giliran saya'} <span class="ms">arrow_forward</span></button>
+    </div>
+    ${RP.tahap >= 2 && !RP.tunjukApp ? `<button class="tb pt sm" style="font-size:12px;" onclick="rpTunjuk('app')">${RP.tahap === 3 ? 'Tak faham? Tunjuk teks Hangul' : 'Tunjuk rumi'}</button>` : ''}`;
+}
+
+function rpSasaran() {
+  const [, ko, rumi, ms] = rpGiliran();
+  if (RP.tahap === 3 && !RP.tunjukKo) {
+    return `<span class="mn" style="color:#64748B;">Sebut dalam bahasa Korea:</span>
+      <div style="font-family:'Lilita One',cursive;font-size:22px;color:var(--nv);line-height:1.25;">${esc(ms)}</div>
+      <button class="tb pt sm" onclick="rpTunjuk('ko')">Tunjuk Hangul (petunjuk)</button>`;
+  }
+  const rumiTampil = RP.tahap === 1 || RP.tunjukRumi || (RP.tahap === 3 && RP.tunjukKo);
+  return `<span class="mn" style="color:#64748B;">Sebut dengan kuat:</span>
+    <div class="hangul" style="font-size:24px;font-weight:900;color:var(--nv);line-height:1.3;word-break:keep-all;">${esc(ko)}</div>
+    ${rumiTampil ? `<div style="font-weight:800;font-size:14px;color:#B84A62;">${esc(rumi)}</div>`
+      : `<button class="tb pt sm" onclick="rpTunjuk('rumi')">Tunjuk rumi</button>`}
+    <div style="font-weight:700;font-size:13px;color:#334155;">${esc(ms)}</div>`;
+}
+
+function rpAksiAwak() {
+  const mik = rpAdaMik();
+  return `<span class="mn" style="color:var(--nv);">Giliran awak · ${esc(RP.d.awak)}</span>
+    ${rpSasaran()}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="tb pt sm" onclick="rpDengarSemula()"><span class="ms">volume_up</span> Dengar contoh</button>
+      ${mik ? `<button id="rp-btn-mik" class="tb sm ${RP.dengar ? 'merakam' : ''}" onclick="rpMik()"><span class="ms">${RP.dengar ? 'stop' : 'mic'}</span> ${RP.dengar ? 'Berhenti' : 'Tekan &amp; sebut'}</button>`
+        : `<button class="tb sm" onclick="rpSendiri()"><span class="ms">check</span> Saya dah sebut</button>`}
+    </div>
+    <div id="rp-mesej" role="status" style="font-weight:800;font-size:13px;color:${RP.mesej ? '#8F1F22' : '#475569'};min-height:18px;">${RP.dengar ? '🎙️ Mendengar… sebut sekarang' : esc(RP.mesej)}</div>
+    ${mik ? `<button class="tb pt sm" style="font-size:12px;" onclick="rpSendiri()">Tak boleh guna mikrofon? Saya dah sebut ✓</button>`
+      : `<div style="font-size:12px;font-weight:700;color:#64748B;">Pelayar ini tak sokong pengecaman suara (cuba Chrome atau Edge). Sebut kuat-kuat, kemudian tekan "Saya dah sebut".</div>`}`;
+}
+
+function rpAksiHasil() {
+  const t = rpGiliran();
+  let tajuk, warna;
+  if (RP.sendiri[RP.i] && !RP.heard) { tajuk = '✓ Bagus, awak dah cuba sebut!'; warna = '#14532D'; }
+  else if (RP.sk >= RP_HEBAT) { tajuk = '⭐ Hebat! Sebutan awak jelas.'; warna = '#14532D'; }
+  else if (RP.sk >= RP_LULUS) { tajuk = '👍 Hampir tepat! Cuba sekali lagi untuk lebih jelas.'; warna = '#92400E'; }
+  else { tajuk = '🔁 Belum jelas. Dengar contoh dan cuba lagi.'; warna = '#8F1F22'; }
+  return `<div style="font-weight:900;font-size:15px;color:${warna};">${tajuk}</div>
+    ${RP.heard ? `<div style="font-size:13px;font-weight:700;color:#334155;">Saya dengar: <span class="hangul" style="font-weight:900;color:var(--nv);">${esc(RP.heard)}</span></div>
+      <div style="font-size:12px;font-weight:700;color:#64748B;">Sasaran: <span class="hangul">${esc(t[1])}</span> · ketepatan ${Math.round(RP.sk * 100)}%</div>` : ''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="tb pt sm" onclick="rpCubaLagi()"><span class="ms">replay</span> Cuba lagi</button>
+      <button class="tb sm" onclick="rpLanjut()">Seterusnya <span class="ms">arrow_forward</span></button>
+    </div>`;
+}
+
+function rpKira() {
+  let tepat = 0, sendiri = 0;
+  RP.d.g.forEach((t, i) => {
+    if (t[0] !== 'u') return;
+    if ((RP.skor[i] || 0) >= RP_LULUS) tepat++;
+    else if (RP.sendiri[i]) sendiri++;
+  });
+  return { tepat, sendiri };
+}
+
+function rpAksiTamat() {
+  const { tepat, sendiri } = rpKira();
+  const jumlah = RP.jumlahAwak;
+  const bintang = tepat === jumlah ? '⭐⭐⭐' : tepat > 0 || sendiri > 0 ? '⭐⭐' : '⭐';
+  const naik = RP.tahap < 3;
+  return `<div style="font-family:'Lilita One',cursive;font-size:24px;color:var(--nv);">${bintang} Tahniah!</div>
+    <div style="font-weight:800;font-size:14px;color:#334155;">Awak telah berlakon ${jumlah} giliran dalam bahasa Korea.<br>Sebutan tepat: ${tepat}/${jumlah}${sendiri ? ` · dilaporkan sendiri: ${sendiri}` : ''}</div>
+    <div style="font-size:12px;font-weight:700;color:#64748B;">${naik ? 'Cabar diri: cuba tahap seterusnya tanpa bantuan rumi.' : 'Awak dah sampai tahap tertinggi. Cuba situasi lain!'}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="tb pt sm" onclick="rpUlang()"><span class="ms">replay</span> Ulang</button>
+      ${naik ? `<button class="tb sm" onclick="rpNaikTahap()">Tahap ${RP.tahap + 1} <span class="ms">arrow_forward</span></button>`
+        : `<button class="tb sm" onclick="tutupRP()">Selesai</button>`}
+    </div>`;
+}
+
+function rpPilihTahap(n) {
+  RP.tahap = n;
+  S.rpTahap = n;
+  saveState();
+  rpRender();
+}
+
+function rpTunjuk(apa) {
+  if (apa === 'rumi') RP.tunjukRumi = true;
+  else if (apa === 'app') RP.tunjukApp = true;
+  else RP.tunjukKo = true;
+  rpRender();
+}
+
+/* ---- Mikrofon ---- */
+function rpMik() {
+  if (RP.dengar) { try { RP.rec.stop(); } catch (e) {} return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { rpRender(); return; }
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  let rec;
+  try { rec = new SR(); } catch (e) { RP.mesej = 'Mikrofon tidak dapat dimulakan. Guna "Saya dah sebut".'; rpRender(); return; }
+  rec.lang = 'ko-KR';
+  rec.interimResults = false;
+  rec.continuous = false;
+  rec.maxAlternatives = 5;
+  RP.rec = rec;
+  RP.dengar = true;
+  RP.mesej = '';
+  RP.ralat = '';
+  RP.alt = [];
+  rec.onresult = (e) => {
+    const r = e.results && e.results[0];
+    if (!r) return;
+    for (let k = 0; k < r.length; k++) RP.alt.push(r[k].transcript);
+  };
+  rec.onerror = (e) => { RP.ralat = e.error || 'ralat'; };
+  rec.onend = () => {
+    if (!RP || RP.rec !== rec) return;
+    RP.dengar = false;
+    rpSelesaiMik();
+  };
+  try {
+    rec.start();
+  } catch (e) {
+    RP.dengar = false;
+    RP.mesej = 'Mikrofon tidak dapat dimulakan. Guna "Saya dah sebut".';
+  }
+  rpRender();
+}
+
+function rpMesejRalat(r) {
+  return ({
+    'not-allowed': 'Mikrofon tidak dibenarkan. Benarkan akses mikrofon pada pelayar, atau guna "Saya dah sebut".',
+    'service-not-allowed': 'Pengecaman suara tidak dibenarkan pada pelayar ini. Guna "Saya dah sebut".',
+    'audio-capture': 'Mikrofon tidak dijumpai. Semak sambungan mikrofon.',
+    'no-speech': 'Tak dengar suara. Dekatkan mikrofon dan cuba lagi.',
+    'network': 'Pengecaman suara perlukan sambungan internet.',
+    'language-not-supported': 'Bahasa Korea tidak disokong untuk pengecaman suara di sini.'
+  })[r] || `Pengecaman suara gagal (${r}). Cuba lagi.`;
+}
+
+function rpSelesaiMik() {
+  if (RP.ralat === 'aborted') { rpRender(); return; }
+  if (!RP.alt || !RP.alt.length) {
+    RP.mesej = RP.ralat ? rpMesejRalat(RP.ralat) : 'Tak dengar apa-apa. Cuba lagi.';
+    rpRender();
+    return;
+  }
+  const sasar = rpGiliran()[1];
+  let terbaik = -1, dengar = RP.alt[0];
+  RP.alt.forEach(a => { const sk = rpPersamaan(sasar, a); if (sk > terbaik) { terbaik = sk; dengar = a; } });
+  RP.heard = dengar;
+  RP.sk = terbaik;
+  RP.skor[RP.i] = Math.max(RP.skor[RP.i] || 0, terbaik);
+  RP.fasa = 'hasil';
+  rpRender();
+}
+
+function rpSendiri() {
+  RP.sendiri[RP.i] = true;
+  RP.heard = '';
+  RP.sk = 0;
+  RP.fasa = 'hasil';
+  try { if (RP.rec) RP.rec.abort(); } catch (e) {}
+  RP.dengar = false;
+  rpRender();
+}
+
+function rpCubaLagi() {
+  RP.fasa = 'awak';
+  RP.heard = ''; RP.sk = 0; RP.mesej = ''; RP.dengar = false;
+  rpRender();
+}
+
+function rpLanjutApp() {
+  RP.i++;
+  if (RP.i >= RP.d.g.length) { RP.i = RP.d.g.length - 1; rpTamat(); return; }
+  rpMasuk();
+}
+
+function rpLanjut() {
+  const t = rpGiliran();
+  const sk = RP.skor[RP.i] || 0;
+  RP.sejarah.push({ p: 'u', ko: t[1], rumi: t[2], ms: t[3], sk, sendiri: !!RP.sendiri[RP.i] && sk < RP_LULUS });
+  // Ayat yang gagal disebut dimasukkan ke ulang kaji berjarak
+  if (sk < 0.5 && !RP.sendiri[RP.i]) srsCatatSalah({ char: t[1], rumi: t[2], desc: t[3] });
+  RP.i++;
+  if (RP.i >= RP.d.g.length) { RP.i = RP.d.g.length - 1; rpTamat(); return; }
+  rpMasuk();
+}
+
+function rpTamat() {
+  RP.fasa = 'tamat';
+  const { tepat } = rpKira();
+  if (!S.rp) S.rp = {};
+  if (!S.rp[RP.id]) S.rp[RP.id] = {};
+  const baru = !S.rp[RP.id][RP.tahap];
+  const lama = S.rp[RP.id][RP.tahap];
+  S.rp[RP.id][RP.tahap] = { tepat: Math.max(tepat, lama ? lama.tepat : 0), jumlah: RP.jumlahAwak };
+  if (baru) S.xp += 10;
+  S.minit += 2;
+  saveState();
+  kemasKiniHUD();
+  konfeti();
+  toast(baru ? 'Latihan perbualan siap! +10 XP' : 'Latihan perbualan siap!');
+  rpRender();
+}
+
+function rpUlang() {
+  const t = RP.tahap;
+  RP = { ...RP, i: 0, fasa: 'app', sejarah: [], skor: {}, sendiri: {}, tahap: t };
+  rpMasuk();
+}
+
+function rpNaikTahap() {
+  RP.tahap = Math.min(3, RP.tahap + 1);
+  S.rpTahap = RP.tahap;
+  saveState();
+  rpUlang();
+}
+
+/* Writing Lab & Kanvas berpandu */
+const WR_MERAH = '#D4474A';
+const WR_HIJAU = '#2E9A55';
+const WR_NAVY = '#10203D';
+const WR_PINK = '#B84A62';
+const WR_LEBAR = 5.5;
+let wr = { idx: 0, melukis: false, pts: [], diterima: [], timerSalah: null, timerDemo: null, ink: null, guide: null, demo: null, siap: false };
+
+function wrData() { return writingData[curWrIdx]; }
+
+function wrBulat(cx, cy, r, n) {
+  const p = [];
+  for (let i = 0; i <= n; i++) {
+    const a = -Math.PI / 2 - (2 * Math.PI * i) / n; // mula di atas, lawan jam
+    p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  return p;
+}
+
+function wrLaluan(g) {
+  if (!g._l) g._l = g.t === 'bulat' ? wrBulat(g.c[0], g.c[1], g.r, 48) : g.p;
+  return g._l;
+}
+
+function wrJarak(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+
+function wrPanjang(p) {
+  let s = 0;
+  for (let i = 1; i < p.length; i++) s += wrJarak(p[i], p[i - 1]);
+  return s;
+}
+
+function wrTitikPada(p, f) {
+  const sasar = Math.max(0, Math.min(1, f)) * wrPanjang(p);
+  let s = 0;
+  for (let i = 1; i < p.length; i++) {
+    const d = wrJarak(p[i], p[i - 1]);
+    if (d > 0 && s + d >= sasar) {
+      const k = (sasar - s) / d;
+      return { x: p[i - 1][0] + (p[i][0] - p[i - 1][0]) * k, y: p[i - 1][1] + (p[i][1] - p[i - 1][1]) * k,
+               dx: (p[i][0] - p[i - 1][0]) / d, dy: (p[i][1] - p[i - 1][1]) / d };
+    }
+    s += d;
+  }
+  const a = p[p.length - 1], b = p[p.length - 2] || a, d = wrJarak(a, b) || 1;
+  return { x: a[0], y: a[1], dx: (a[0] - b[0]) / d, dy: (a[1] - b[1]) / d };
+}
+
+function wrPotong(p, f) {
+  const sasar = f * wrPanjang(p);
+  const out = [p[0]];
+  let s = 0;
+  for (let i = 1; i < p.length; i++) {
+    const d = wrJarak(p[i], p[i - 1]);
+    if (s + d >= sasar) {
+      const k = d > 0 ? (sasar - s) / d : 0;
+      out.push([p[i - 1][0] + (p[i][0] - p[i - 1][0]) * k, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * k]);
+      return out;
+    }
+    out.push(p[i]);
+    s += d;
+  }
+  return out;
+}
+
+function wrResample(p, n) {
+  const tot = wrPanjang(p);
+  if (!tot) return Array.from({ length: n }, () => p[0]);
+  const out = [];
+  let seg = 1, s = 0, segLen = wrJarak(p[0], p[1]);
+  for (let k = 0; k < n; k++) {
+    const sasar = (k / (n - 1)) * tot;
+    while (seg < p.length - 1 && s + segLen < sasar) { s += segLen; seg++; segLen = wrJarak(p[seg - 1], p[seg]); }
+    const t = segLen > 0 ? Math.min(1, Math.max(0, (sasar - s) / segLen)) : 0;
+    out.push([p[seg - 1][0] + (p[seg][0] - p[seg - 1][0]) * t, p[seg - 1][1] + (p[seg][1] - p[seg - 1][1]) * t]);
+  }
+  return out;
+}
+
+/* ---- Semakan gurisan ---- */
+function wrNilaiGaris(g, user) {
+  const target = wrLaluan(g);
+  const lt = wrPanjang(target), lp = wrPanjang(user);
+  if (lp < lt * 0.5) return { ok: false, sebab: 'pendek' };
+  if (lp > lt * 1.9) return { ok: false, sebab: 'panjang' };
+  const tol = lt < 30 ? 10 : 14;
+  const T = wrResample(target, 32);
+  const cek = (u) => {
+    const U = wrResample(u, 32);
+    let sum = 0, max = 0;
+    for (let i = 0; i < 32; i++) { const d = wrJarak(U[i], T[i]); sum += d; if (d > max) max = d; }
+    return sum / 32 <= tol && max <= tol * 2 && wrJarak(U[0], T[0]) <= tol * 1.4 && wrJarak(U[31], T[31]) <= tol * 1.5;
+  };
+  if (cek(user)) return { ok: true };
+  if (cek(user.slice().reverse())) return { ok: false, sebab: 'terbalik' };
+  return { ok: false, sebab: 'lari' };
+}
+
+function wrNilaiBulat(g, user) {
+  const r = g.r;
+  if (wrPanjang(user) < 2 * Math.PI * r * 0.6) return { ok: false, sebab: 'pendek' };
+  const U = wrResample(user, 48);
+  let cx = 0, cy = 0;
+  U.forEach(q => { cx += q[0]; cy += q[1]; });
+  cx /= U.length; cy /= U.length;
+  const ds = U.map(q => Math.hypot(q[0] - cx, q[1] - cy));
+  const ru = ds.reduce((a, b) => a + b, 0) / ds.length;
+  const sisih = ds.reduce((a, b) => a + Math.abs(b - ru), 0) / ds.length;
+  if (Math.hypot(cx - g.c[0], cy - g.c[1]) > 14 || Math.abs(ru - r) > r * 0.45 || sisih > ru * 0.28) return { ok: false, sebab: 'bentuk' };
+  let jum = 0;
+  for (let i = 1; i < U.length; i++) {
+    let d = Math.atan2(U[i][1] - cy, U[i][0] - cx) - Math.atan2(U[i - 1][1] - cy, U[i - 1][0] - cx);
+    while (d > Math.PI) d -= 2 * Math.PI;
+    while (d < -Math.PI) d += 2 * Math.PI;
+    jum += d;
+  }
+  if (Math.abs(jum) < 5.2) return { ok: false, sebab: 'terbuka' };
+  if (jum > 0) return { ok: false, sebab: 'arah' };
+  let a0 = Math.atan2(U[0][1] - cy, U[0][0] - cx) + Math.PI / 2;
+  while (a0 > Math.PI) a0 -= 2 * Math.PI;
+  while (a0 < -Math.PI) a0 += 2 * Math.PI;
+  if (Math.abs(a0) > 1.4) return { ok: false, sebab: 'mula' };
+  return { ok: true };
+}
+
+function wrNilai(g, user) {
+  return g.t === 'bulat' ? wrNilaiBulat(g, user) : wrNilaiGaris(g, user);
+}
+
+function wrMesej(sebab, g) {
+  if (g && g.t === 'bulat' && sebab === 'pendek') return 'Bulatan terlalu kecil. Lukis satu bulatan penuh mengikut garis panduan.';
+  return ({
+    pendek: 'Terlalu pendek. Panjangkan sehingga hujung anak panah.',
+    panjang: 'Terlalu panjang. Berhenti di hujung anak panah.',
+    terbalik: 'Arah terbalik! Mula dari titik nombor dan ikut anak panah.',
+    lari: 'Belum tepat. Ikut garis putus-putus dari titik nombor.',
+    bentuk: 'Bulatan belum tepat. Lukis bulatan di dalam bulatan panduan.',
+    terbuka: 'Bulatan belum bertutup. Sambung sehingga bertemu titik mula.',
+    arah: 'Arah salah. Putar ke kiri (lawan jam) bermula dari atas.',
+    mula: 'Mula dari bahagian atas bulatan.'
+  })[sebab] || 'Belum tepat.';
+}
+
+/* ---- Lukisan ---- */
+function wrSediaKanvas(id) {
+  const cv = document.getElementById(id);
+  const px = 320;
+  cv.width = px; cv.height = px;
+  const c = cv.getContext('2d');
+  c.setTransform(px / 100, 0, 0, px / 100, 0, 0);
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  return { cv, c };
+}
+
+function wrBersih(o) {
+  o.c.save();
+  o.c.setTransform(1, 0, 0, 1, 0, 0);
+  o.c.clearRect(0, 0, o.cv.width, o.cv.height);
+  o.c.restore();
+}
+
+function wrGaris(c, p, warna, lebar, putus) {
+  c.save();
+  c.strokeStyle = warna; c.lineWidth = lebar; c.setLineDash(putus || []);
+  c.beginPath(); c.moveTo(p[0][0], p[0][1]);
+  for (let i = 1; i < p.length; i++) c.lineTo(p[i][0], p[i][1]);
+  c.stroke();
+  c.restore();
+}
+
+function wrAnak(c, p, f, warna) {
+  const t = wrTitikPada(p, f);
+  c.save();
+  c.translate(t.x, t.y); c.rotate(Math.atan2(t.dy, t.dx));
+  c.fillStyle = warna;
+  c.beginPath(); c.moveTo(5, 0); c.lineTo(-5, -5.5); c.lineTo(-5, 5.5); c.closePath(); c.fill();
+  c.restore();
+}
+
+function wrLencana(c, x, y, no, warna) {
+  c.save();
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 6.6, 0, Math.PI * 2); c.fill();
+  c.fillStyle = warna; c.beginPath(); c.arc(x, y, 5.2, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#fff'; c.font = '800 7px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(String(no), x, y + 0.4);
+  c.restore();
+}
+
+function wrPosLencana(G, i) {
+  const a = wrLaluan(G[i])[0];
+  let k = 0;
+  for (let j = 0; j < i; j++) {
+    const b = wrLaluan(G[j])[0];
+    if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 13) k++;
+  }
+  return [a[0] + 9 * k, a[1] + 9 * k];
+}
+
+function wrLukisPanduan() {
+  const c = wr.guide.c;
+  wrBersih(wr.guide);
+  const G = wrData().gur;
+  G.forEach((g, i) => wrGaris(c, wrLaluan(g), i < wr.idx ? 'rgba(46,154,85,.22)' : 'rgba(223,146,163,.45)', 9));
+  const titik = document.getElementById('wr-titik');
+  titik.style.display = 'none';
+  if (wr.siap) return;
+  G.forEach((g, i) => {
+    if (i < wr.idx) return;
+    const p = wrLaluan(g);
+    if (i === wr.idx) {
+      wrGaris(c, p, WR_PINK, 1.8, [3.5, 3.5]);
+      wrAnak(c, p, g.t === 'bulat' ? 0.8 : 1, WR_PINK);
+      wrLencana(c, p[0][0], p[0][1], i + 1, WR_NAVY);
+      titik.style.left = p[0][0] + '%';
+      titik.style.top = p[0][1] + '%';
+      titik.style.display = 'block';
+    } else {
+      const lp = wrPosLencana(G, i);
+      wrLencana(c, lp[0], lp[1], i + 1, '#9AA3B5');
+    }
+  });
+}
+
+function wrLukisInk(gagal) {
+  wrBersih(wr.ink);
+  wr.diterima.forEach(p => wrGaris(wr.ink.c, p, WR_HIJAU, WR_LEBAR));
+  if (gagal && gagal.length > 1) wrGaris(wr.ink.c, gagal, WR_MERAH, WR_LEBAR);
+}
+
+function wrStatus(teks, jenis) {
+  const el = document.getElementById('wr-status');
+  el.textContent = teks;
+  const w = { info: ['var(--dp3)', 'var(--nv)'], bad: ['#FBD5D6', '#8F1F22'], good: ['#B8F0B8', '#14532D'] }[jenis || 'info'];
+  el.style.background = w[0];
+  el.style.color = w[1];
+}
+
+function wrSenaraiNota() {
+  const w = wrData();
+  document.getElementById('wr-stroke').innerHTML = w.nota.map((n, i) => {
+    const sudah = i < wr.idx || wr.siap, kini = i === wr.idx && !wr.siap;
+    const gaya = kini ? 'font-weight:900;color:var(--nv);' : sudah ? 'color:var(--hj);font-weight:800;' : 'color:#64748B;font-weight:700;';
+    return `<div style="display:flex;gap:8px;align-items:flex-start;padding:3px 0;${gaya}"><span style="min-width:18px;">${sudah ? '✓' : (i + 1) + '.'}</span><span>${n}</span></div>`;
+  }).join('');
+}
+
+function wrArahanKini() {
+  const w = wrData();
+  return `Gurisan ${wr.idx + 1}/${w.gur.length}: ${w.nota[wr.idx]}`;
+}
+
+/* ---- Input ---- */
+function wrPasangKanvas() {
+  const cv = wr.ink.cv;
+  const pos = (e) => {
+    const r = cv.getBoundingClientRect();
+    return [((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100];
+  };
+  cv.onpointerdown = (e) => {
+    if (wr.siap) return;
+    e.preventDefault();
+    clearTimeout(wr.timerSalah);
+    wrLukisInk(null);
+    wr.melukis = true;
+    wr.pts = [pos(e)];
+    try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+  };
+  cv.onpointermove = (e) => {
+    if (!wr.melukis) return;
+    const p = pos(e), l = wr.pts[wr.pts.length - 1];
+    if (wrJarak(p, l) < 0.8) return;
+    wr.pts.push(p);
+    wrGaris(wr.ink.c, [l, p], WR_MERAH, WR_LEBAR); // merah sehingga gurisan disahkan betul
+  };
+  cv.onpointerup = cv.onpointercancel = () => {
+    if (!wr.melukis) return;
+    wr.melukis = false;
+    wrSemakGurisan();
+  };
+}
+
+function wrSemakGurisan() {
+  const w = wrData(), g = w.gur[wr.idx];
+  if (wr.pts.length < 3) { wrLukisInk(null); return; }
+  const h = wrNilai(g, wr.pts);
+  if (h.ok) {
+    wr.diterima.push(wr.pts.slice());
+    wr.idx++;
+    wrLukisInk(null); // gurisan bertukar HIJAU
+    wrLukisPanduan();
+    wrSenaraiNota();
+    if (wr.idx >= w.gur.length) wrSelesai();
+    else wrStatus('✓ Betul! ' + wrArahanKini(), 'good');
+  } else {
+    wrLukisInk(wr.pts); // kekal MERAH
+    wrStatus(wrMesej(h.sebab, g) + ' Cuba lagi.', 'bad');
+    clearTimeout(wr.timerSalah);
+    wr.timerSalah = setTimeout(() => wrLukisInk(null), 1100);
+  }
+}
+
+function wrSelesai() {
+  wr.siap = true;
+  const w = wrData();
+  if (!S.tulis) S.tulis = {};
+  const baru = !S.tulis[w.char];
+  if (baru) { S.tulis[w.char] = true; S.xp += 5; }
+  saveState();
+  kemasKiniHUD();
+  wrLukisPanduan();
+  wrSenaraiNota();
+  wrPil();
+  wrStatus(`Tahniah! ${w.char} ditulis dengan betul${baru ? ' (+5 XP)' : ''}. Tekan Ulang untuk berlatih lagi atau Seterusnya.`, 'good');
+  konfeti();
+  speakKo(w.char);
+}
+
+function wrUlang() {
+  clearTimeout(wr.timerSalah);
+  wr.idx = 0; wr.diterima = []; wr.siap = false; wr.melukis = false; wr.pts = [];
+  if (!wr.ink) return;
+  wrLukisInk(null);
+  wrLukisPanduan();
+  wrSenaraiNota();
+  wrStatus(wrArahanKini() + '. Mula dari titik berdenyut.', 'info');
+}
+
+function padamKanvas() { wrUlang(); }
+
+/* ---- Animasi contoh ---- */
+function wrMulaDemo() {
+  clearInterval(wr.timerDemo);
+  const G = wrData().gur;
+  const laju = G.length > 5 ? 0.55 : 1;
+  const dur = G.map(g => (450 + wrPanjang(wrLaluan(g)) * 9) * laju);
+  const jeda = 250, tahan = 1600;
+  const jumlah = dur.reduce((a, b) => a + b + jeda, 0) + tahan;
+  const t0 = performance.now();
+  const lukis = () => {
+    const t = (performance.now() - t0) % jumlah;
+    const c = wr.demo.c;
+    wrBersih(wr.demo);
+    G.forEach(g => wrGaris(c, wrLaluan(g), 'rgba(223,146,163,.35)', 9));
+    let mula = 0;
+    G.forEach((g, i) => {
+      const p = wrLaluan(g);
+      if (t >= mula) {
+        const f = Math.min(1, (t - mula) / dur[i]);
+        wrGaris(c, wrPotong(p, f), WR_NAVY, WR_LEBAR);
+        if (f >= 1) wrAnak(c, p, g.t === 'bulat' ? 0.8 : 1, WR_PINK);
+        else {
+          const h = wrTitikPada(p, f);
+          c.save(); c.fillStyle = WR_PINK; c.beginPath(); c.arc(h.x, h.y, 4.2, 0, Math.PI * 2); c.fill(); c.restore();
+        }
+        const lp = wrPosLencana(G, i);
+        wrLencana(c, lp[0], lp[1], i + 1, WR_PINK);
+      }
+      mula += dur[i] + jeda;
+    });
+  };
+  lukis();
+  wr.timerDemo = setInterval(lukis, 40);
+}
+
+/* ---- Skrin ---- */
+const WR_KAT = [['semua', 'Semua'], ['suku', 'Suku Kata'], ['vokal', 'Vokal'], ['kons', 'Konsonan'], ['kembar', 'Kembar'], ['majmuk', 'Majmuk']];
+let wrKat = 'semua';
+
+function wrSenarai() {
+  const r = [];
+  writingData.forEach((w, i) => { if (wrKat === 'semua' || w.kat === wrKat) r.push(i); });
+  return r;
+}
+
+function wrPil() {
+  const sen = wrSenarai();
+  if (!sen.includes(curWrIdx)) curWrIdx = sen[0];
+  document.getElementById('writing-kat').innerHTML = WR_KAT.map(([k, nama]) => {
+    const ada = writingData.filter(w => k === 'semua' || w.kat === k);
+    const siap = ada.filter(w => S.tulis && S.tulis[w.char]).length;
+    return `<button class="tb ${wrKat === k ? '' : 'pt'} sm" style="font-size:12px;padding:6px 10px;white-space:nowrap;flex-shrink:0;" onclick="wrPilihKat('${k}')">${nama} ${siap}/${ada.length}</button>`;
+  }).join('');
+  const pills = document.getElementById('writing-pills');
+  pills.innerHTML = sen.map(i => {
+    const w = writingData[i];
+    return `<button class="tb ${i === curWrIdx ? '' : 'pt'} sm hangul" ${i === curWrIdx ? 'data-aktif="1"' : ''} style="min-width:46px;padding:6px 12px;white-space:nowrap;flex-shrink:0;" onclick="pilihWriting(${i})">${w.char}${S.tulis && S.tulis[w.char] ? ' ✓' : ''}</button>`;
+  }).join('');
+  try {
+    const a = pills.querySelector('[data-aktif]');
+    if (a) pills.scrollLeft = Math.max(0, a.offsetLeft - pills.clientWidth / 2 + a.clientWidth / 2);
+  } catch (e) {}
+}
+
+function wrPilihKat(k) {
+  wrKat = k;
+  const sen = wrSenarai();
+  curWrIdx = sen[0];
+  bukaWriting();
+}
 
 function bukaWriting() {
   bukaSkim('scr-writing');
-  const pills = document.getElementById('writing-pills');
-  pills.innerHTML = writingData.map((w, i) => `
-    <button class="tb ${i === curWrIdx ? '' : 'pt'} sm hangul" style="min-width:46px;padding:6px 12px;" onclick="pilihWriting(${i})">${w.char}</button>
-  `).join('');
+  wrPil();
+  if (!wr.ink) {
+    wr.ink = wrSediaKanvas('draw-canvas');
+    wr.guide = wrSediaKanvas('guide-canvas');
+    wr.demo = wrSediaKanvas('demo-canvas');
+    wrPasangKanvas();
+  }
   paparWriting();
-  setTimeout(initKanvas, 60);
 }
 
 function pilihWriting(i) {
@@ -2157,50 +4653,22 @@ function pilihWriting(i) {
 }
 
 function gerakWriting(d) {
-  curWrIdx = (curWrIdx + d + writingData.length) % writingData.length;
+  const sen = wrSenarai();
+  const pos = Math.max(0, sen.indexOf(curWrIdx));
+  curWrIdx = sen[(pos + d + sen.length) % sen.length];
   bukaWriting();
 }
 
 function paparWriting() {
-  const w = writingData[curWrIdx];
+  const w = wrData();
   document.getElementById('wr-rumi').textContent = 'Rumi: ' + w.rumi;
   document.getElementById('wr-title').textContent = `${w.type}: ${w.char}`;
-  document.getElementById('wr-guide').textContent = w.char;
-  document.getElementById('wr-stroke').textContent = w.stroke;
-  padamKanvas();
+  wrUlang();
+  wrMulaDemo();
 }
 
 function bunyiWriting() {
   speakKo(writingData[curWrIdx].char);
-}
-
-function initKanvas() {
-  canvas = document.getElementById('draw-canvas');
-  if (!canvas) return;
-  ctx = canvas.getContext('2d');
-  ctx.strokeStyle = '#10203D';
-  ctx.lineWidth = 6;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-
-  const pos = (e) => {
-    const r = canvas.getBoundingClientRect();
-    const cx = e.touches ? e.touches[0].clientX : e.clientX;
-    const cy = e.touches ? e.touches[0].clientY : e.clientY;
-    return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) };
-  };
-
-  canvas.onmousedown = (e) => { melukis = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
-  canvas.onmousemove = (e) => { if (!melukis) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
-  canvas.onmouseup = canvas.onmouseleave = () => { melukis = false; };
-
-  canvas.ontouchstart = (e) => { e.preventDefault(); melukis = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
-  canvas.ontouchmove = (e) => { e.preventDefault(); if (!melukis) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
-  canvas.ontouchend = () => { melukis = false; };
-}
-
-function padamKanvas() {
-  if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
 }
 
 /* Kamus (Words) */
@@ -2342,7 +4810,7 @@ function togolAudio() {
 
 function resetKemajuan() {
   if (confirm('Padam semua kemajuan dan kembali ke skrin permulaan?')) {
-    S = Object.assign({}, defaultState);
+    S = salinanDefault();
     kemasKiniStreak();
     saveState();
     renderLevels();
