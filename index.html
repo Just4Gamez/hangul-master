@@ -130,6 +130,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;font-family:'Nunito',sans-se
 .bc-kata{background:var(--pt);border:3px solid var(--ink);border-radius:16px;padding:6px 12px;box-shadow:0 3px 0 var(--ink);display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--nv);}
 .bc-kata b{font-size:18px;}.bc-kata span{font-size:11px;font-weight:700;color:#475569;}
 
+/* Avatar, tema & sapaan */
+.av-pil{background:var(--pt);border:3px solid var(--ink);border-radius:16px;padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;color:var(--nv);box-shadow:0 3px 0 var(--ink);}
+.av-pil.pilih{background:var(--dp2);outline:3px solid var(--dp);transform:translateY(2px);box-shadow:0 1px 0 var(--ink);}
+.tm-pil{background:var(--pt);border:3px solid var(--ink);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;color:var(--nv);box-shadow:0 3px 0 var(--ink);}
+.tm-pil i{display:block;width:100%;height:26px;border-radius:10px;border:2.5px solid var(--ink);}
+.tm-pil.pilih{outline:3px solid var(--dp);background:var(--dp2);transform:translateY(2px);box-shadow:0 1px 0 var(--ink);}
+.mood-pil{background:var(--pt);border:3px solid var(--ink);border-radius:99px;padding:5px 12px;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--nv);cursor:pointer;box-shadow:0 3px 0 var(--ink);}
+.mood-pil.pilih{background:var(--dp2);transform:translateY(2px);box-shadow:0 1px 0 var(--ink);}
+
 /* Kad & Komponen */
 .kt{background:var(--pt);border:3px solid var(--ink);border-radius:28px;padding:16px;box-shadow:0 6px 0 var(--ink);position:relative;}
 .kt.dp{background:var(--dp2);}
@@ -302,6 +311,9 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
         </div>
         <div id="mascot-home" class="apung" style="flex-shrink:0;"></div>
       </div>
+
+      <!-- Sapaan & jejak pembelajaran -->
+      <div class="kt" id="kad-sapa" style="padding:14px;"></div>
 
       <!-- Grid Modul Utama -->
       <div style="display:flex;flex-direction:column;gap:12px;">
@@ -738,6 +750,20 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
             <div style="font-size:12px;color:#64748B;font-weight:700;">Bunyi bila betul, salah &amp; dapat markah</div>
           </div>
           <div id="suis-kesan" class="suis on" role="switch" aria-checked="true" aria-label="Bunyi Kesan" tabindex="0" onclick="togolKesan()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();togolKesan();}"></div>
+        </div>
+      </div>
+
+      <div class="kt" style="padding:14px;display:flex;flex-direction:column;gap:10px;">
+        <div style="font-weight:900;font-size:16px;color:var(--nv);">Avatar Saya</div>
+        <div id="pf-avatar-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>
+        <div style="font-weight:900;font-size:16px;color:var(--nv);margin-top:4px;">Warna Tema</div>
+        <div id="pf-tema-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:2px solid #F1F5F9;">
+          <div>
+            <div style="font-weight:800;font-size:15px;">Sapaan Suara Harian</div>
+            <div style="font-size:12px;color:#64748B;font-weight:700;">Avatar tanya khabar &amp; ingatkan pelajaran terakhir</div>
+          </div>
+          <div id="suis-sapa" class="suis on" role="switch" aria-checked="true" aria-label="Sapaan Suara Harian" tabindex="0" onclick="togolSapa()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();togolSapa();}"></div>
         </div>
       </div>
 
@@ -4661,6 +4687,12 @@ const defaultState = {
   rpTahap: 1,
   baca: {},
   kesan: true,
+  avatar: 'bobo',
+  tema: 'asal',
+  sapaSuara: true,
+  sapaHari: '',
+  terakhir: null,
+  mood: null,
   bacaPil: { rumi: true, ms: false },
   audio: true,
   lastDay: '',
@@ -4729,10 +4761,12 @@ function _gelap(hex, f) {
   return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
 }
 function buatMaskot(w, bentukIdx = 0, warna = '#DF92A3', ekspresi = 'senyum') {
+  const NAMA_BENTUK = ['beruang', 'kucing', 'arnab', 'bintang', 'jambul', 'katak', 'itik', 'panda'];
+  const T = typeof bentukIdx === 'string' ? Math.max(0, NAMA_BENTUK.indexOf(bentukIdx)) : (bentukIdx % 5);
   const k = w / 64, H = w * 0.84, NV = '#0D192E';
   const kepala = `radial-gradient(circle at 34% 26%, #fff 0, ${warna} 34%, ${_gelap(warna, .78)} 100%)`;
   const telinga = (kiri) => {
-    const t = bentukIdx % 5;
+    const t = T;
     const sisi = kiri ? 'left' : 'right', arah = kiri ? -1 : 1;
     const dalam = _gelap(warna, 1.0);
     if (t === 2) { // arnab
@@ -4741,23 +4775,34 @@ function buatMaskot(w, bentukIdx = 0, warna = '#DF92A3', ekspresi = 'senyum') {
     if (t === 1) { // kucing
       return `<div style="position:absolute;${sisi}:${6*k}px;top:${-2*k}px;width:${20*k}px;height:${20*k}px;background:radial-gradient(circle at 35% 30%,#fff 0,${warna} 45%,${_gelap(warna,.8)} 100%);border:${2.5*k}px solid ${NV};border-radius:${4*k}px ${14*k}px ${4*k}px ${14*k}px;transform:rotate(${kiri?-12:78}deg);z-index:0;"></div>`;
     }
-    if (t === 3 || t === 4) return '';
+    if (t === 5) { // katak: bonjol mata di atas kepala
+      return `<div style="position:absolute;${sisi}:${9*k}px;top:${-5*k}px;width:${21*k}px;height:${21*k}px;background:radial-gradient(circle at 35% 30%,#fff 0,${warna} 45%,${_gelap(warna,.8)} 100%);border:${2.5*k}px solid ${NV};border-radius:50%;z-index:0;"></div>`;
+    }
+    if (t === 7) { // panda: telinga hitam
+      return `<div style="position:absolute;${sisi}:${4*k}px;top:${-1*k}px;width:${19*k}px;height:${19*k}px;background:radial-gradient(circle at 35% 30%,#4A5878 0,#1F2A44 60%,${NV} 100%);border:${2.5*k}px solid ${NV};border-radius:50%;z-index:0;"></div>`;
+    }
+    if (t === 3 || t === 4 || t === 6) return '';
     // beruang
     return `<div style="position:absolute;${sisi}:${4*k}px;top:${-1*k}px;width:${19*k}px;height:${19*k}px;background:radial-gradient(circle at 35% 30%,#fff 0,${warna} 45%,${_gelap(warna,.8)} 100%);border:${2.5*k}px solid ${NV};border-radius:50%;z-index:0;"><div style="position:absolute;left:28%;top:28%;width:44%;height:44%;background:#F7B6C5;border-radius:50%;"></div></div>`;
   };
-  const hiasan = (bentukIdx % 5 === 3)
+  const hiasan = (T === 3)
     ? `<div style="position:absolute;left:50%;top:${-9*k}px;width:${3*k}px;height:${12*k}px;background:${NV};transform:translateX(-50%);z-index:0;"></div><div style="position:absolute;left:50%;top:${-17*k}px;width:${10*k}px;height:${10*k}px;background:radial-gradient(circle at 35% 30%,#fff,#FFD23F 55%,#E0A800);border:${2*k}px solid ${NV};border-radius:50%;transform:translateX(-50%);z-index:0;"></div>`
-    : (bentukIdx % 5 === 4)
+    : (T === 6)
+    ? `<div style="position:absolute;left:44%;top:${-8*k}px;width:${5*k}px;height:${12*k}px;background:${_gelap(warna,.9)};border:${2*k}px solid ${NV};border-radius:50% 50% 0 50%;transform:rotate(-20deg);z-index:0;"></div><div style="position:absolute;left:52%;top:${-6*k}px;width:${5*k}px;height:${10*k}px;background:${_gelap(warna,.9)};border:${2*k}px solid ${NV};border-radius:50% 50% 50% 0;transform:rotate(22deg);z-index:0;"></div>`
+    : (T === 4)
     ? `<div style="position:absolute;left:46%;top:${-6*k}px;width:${9*k}px;height:${14*k}px;background:${_gelap(warna,.85)};border:${2.2*k}px solid ${NV};border-radius:50% 50% 50% 0;transform:rotate(25deg);z-index:0;"></div>`
     : '';
 
   const mata = ekspresi === 'sedih'
     ? [0,1].map(()=>`<div style="width:${11*k}px;height:${4*k}px;background:${NV};border-radius:${4*k}px;"></div>`).join('')
-    : [0,1].map(()=>`<div style="position:relative;width:${13*k}px;height:${17*k}px;background:radial-gradient(circle at 40% 30%,#2B3F66 0,${NV} 70%);border-radius:50%;box-shadow:0 ${1.2*k}px 0 rgba(255,255,255,.35);">
+    : [0,1].map((_, mi)=>`<div style="position:relative;width:${13*k}px;height:${17*k}px;background:radial-gradient(circle at 40% 30%,#2B3F66 0,${NV} 70%);border-radius:50%;box-shadow:0 ${1.2*k}px 0 rgba(255,255,255,.35);">
+        ${T === 7 ? `<div style="position:absolute;left:${-5*k}px;top:${-5*k}px;width:${23*k}px;height:${27*k}px;background:#1F2A44;border-radius:50%;transform:rotate(${mi ? -22 : 22}deg);z-index:-1;"></div>` : ''}
         <div style="position:absolute;left:${2.2*k}px;top:${2.2*k}px;width:${5*k}px;height:${5*k}px;background:#fff;border-radius:50%;"></div>
         <div style="position:absolute;right:${2*k}px;bottom:${3*k}px;width:${2.6*k}px;height:${2.6*k}px;background:#fff;border-radius:50%;opacity:.9;"></div></div>`).join('');
 
-  const mulut = ekspresi === 'sedih'
+  const mulut = (T === 6 && ekspresi !== 'sedih')
+    ? `<div style="width:${19*k}px;height:${10*k}px;background:radial-gradient(circle at 40% 25%,#FFD08A 0,#FF9F1C 70%);border:${2.2*k}px solid ${NV};border-radius:50%;margin-top:${2*k}px;"></div>`
+    : ekspresi === 'sedih'
     ? `<div style="width:${12*k}px;height:${6*k}px;border:${2.4*k}px solid ${NV};border-bottom:none;border-radius:${12*k}px ${12*k}px 0 0;margin-top:${5*k}px;"></div>`
     : `<div style="width:${13*k}px;height:${8*k}px;background:#8A2D45;border:${2.2*k}px solid ${NV};border-top:none;border-radius:0 0 ${13*k}px ${13*k}px;margin-top:${3*k}px;overflow:hidden;position:relative;"><div style="position:absolute;left:25%;bottom:-${1*k}px;width:50%;height:${5*k}px;background:#FF8FA8;border-radius:50%;"></div></div>`;
 
@@ -4798,6 +4843,210 @@ function konfeti() {
     setTimeout(() => c.remove(), 1900);
   }
 }
+
+
+/* ================= AVATAR, TEMA WARNA & SAPAAN SUARA ================= */
+const AVATAR_SENARAI = [
+  { id: 'bobo',   nama: 'Bobo',   bentuk: 'beruang', warna: '#DF92A3' },
+  { id: 'mimi',   nama: 'Mimi',   bentuk: 'kucing',  warna: '#F6EFE6' },
+  { id: 'lulu',   nama: 'Lulu',   bentuk: 'arnab',   warna: '#CDB8F0' },
+  { id: 'kero',   nama: 'Kero',   bentuk: 'katak',   warna: '#8FD9A8' },
+  { id: 'kuki',   nama: 'Kuki',   bentuk: 'itik',    warna: '#FFD84D' },
+  { id: 'panpan', nama: 'Panpan', bentuk: 'panda',   warna: '#F7F7FA' },
+  { id: 'bibi',   nama: 'Bibi',   bentuk: 'bintang', warna: '#8FCBF0' },
+  { id: 'tunas',  nama: 'Tunas',  bentuk: 'jambul',  warna: '#F4A97B' }
+];
+const TEMA_SENARAI = [
+  { id: 'asal',   nama: 'Navy & Pink',   nv: '#10203D', nv2: '#1E3663', dp: '#DF92A3', dp2: '#F2C4CE', dp3: '#FDF2F5' },
+  { id: 'hutan',  nama: 'Hijau Hutan',   nv: '#123524', nv2: '#1F5238', dp: '#8FD3A5', dp2: '#C9EBD4', dp3: '#F0FAF3' },
+  { id: 'anggur', nama: 'Ungu Anggur',   nv: '#2A1B4D', nv2: '#43307A', dp: '#B79CF0', dp2: '#DCCFFA', dp3: '#F6F2FF' },
+  { id: 'laut',   nama: 'Biru Laut',     nv: '#0B2A4A', nv2: '#14507F', dp: '#79C4F0', dp2: '#BFE3F8', dp3: '#EFF8FE' },
+  { id: 'senja',  nama: 'Oren Senja',    nv: '#3A1D12', nv2: '#6B3420', dp: '#F4A261', dp2: '#F9D2AE', dp3: '#FFF5EC' },
+  { id: 'cheri',  nama: 'Merah Cheri',   nv: '#3B0F1E', nv2: '#6A1D38', dp: '#F07A94', dp2: '#F8BFCC', dp3: '#FFF0F3' }
+];
+
+function avatarKini() { return AVATAR_SENARAI.find(a => a.id === S.avatar) || AVATAR_SENARAI[0]; }
+function maskotKu(w, ekspresi) { const a = avatarKini(); return buatMaskot(w, a.bentuk, a.warna, ekspresi || 'senyum'); }
+
+function pasangMaskot() {
+  const ids = [['mascot-hero', 132], ['mascot-home', 86], ['mascot-study', 44], ['mascot-profil', 92], ['mascot-sapa', 64]];
+  ids.forEach(x => { const e = document.getElementById(x[0]); if (e) e.innerHTML = maskotKu(x[1]); });
+}
+
+function terapTema() {
+  const t = TEMA_SENARAI.find(x => x.id === S.tema) || TEMA_SENARAI[0];
+  const r = document.documentElement.style;
+  r.setProperty('--nv', t.nv); r.setProperty('--nv2', t.nv2);
+  r.setProperty('--dp', t.dp); r.setProperty('--dp2', t.dp2); r.setProperty('--dp3', t.dp3);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', t.nv);
+}
+
+function pilihAvatar(id) {
+  S.avatar = id; saveState();
+  pasangMaskot(); renderPilihanProfil(); renderSapa();
+  bunyiKesan('betul');
+  toast('Avatar: ' + avatarKini().nama);
+}
+function pilihTema(id) {
+  S.tema = id; saveState();
+  terapTema(); renderPilihanProfil();
+  bunyiKesan('klik');
+}
+
+function renderPilihanProfil() {
+  const a = document.getElementById('pf-avatar-grid');
+  if (a) a.innerHTML = AVATAR_SENARAI.map(v => `
+    <button class="av-pil ${v.id === S.avatar ? 'pilih' : ''}" onclick="pilihAvatar('${v.id}')" aria-label="Avatar ${v.nama}">
+      ${buatMaskot(52, v.bentuk, v.warna)}<span>${v.nama}</span>
+    </button>`).join('');
+  const t = document.getElementById('pf-tema-grid');
+  if (t) t.innerHTML = TEMA_SENARAI.map(v => `
+    <button class="tm-pil ${v.id === S.tema ? 'pilih' : ''}" onclick="pilihTema('${v.id}')" aria-label="Tema ${v.nama}">
+      <i style="background:linear-gradient(135deg,${v.nv} 0 50%,${v.dp} 50% 100%)"></i><span>${v.nama}</span>
+    </button>`).join('');
+  const sw = document.getElementById('suis-sapa');
+  if (sw) { sw.classList.toggle('on', S.sapaSuara !== false); sw.setAttribute('aria-checked', S.sapaSuara !== false); }
+}
+
+function togolSapa() {
+  S.sapaSuara = S.sapaSuara === false;
+  saveState(); renderPilihanProfil();
+  toast(S.sapaSuara ? 'Sapaan suara diaktifkan' : 'Sapaan suara dimatikan');
+}
+
+/* --- jejak pembelajaran terakhir --- */
+function catatTerakhir(jenis, id, tajuk) {
+  S.terakhir = { jenis: jenis, id: id, tajuk: tajuk, ts: Date.now() };
+  saveState();
+}
+function masaLalu(ts) {
+  const min = Math.max(0, Math.round((Date.now() - ts) / 60000));
+  if (min < 2) return 'tadi';
+  if (min < 60) return min + ' minit lalu';
+  const jam = Math.round(min / 60);
+  if (jam < 24) return jam + ' jam lalu';
+  const hari = Math.round(jam / 24);
+  return hari === 1 ? 'semalam' : hari + ' hari lalu';
+}
+function salamMasa() {
+  const j = new Date().getHours();
+  return j < 4 ? 'Selamat malam' : j < 11 ? 'Selamat pagi' : j < 15 ? 'Selamat tengah hari' : j < 19 ? 'Selamat petang' : 'Selamat malam';
+}
+function bukaTerakhirSasaran(t) {
+  if (!t) return;
+  if (t.jenis === 'baca') bukaBaca(t.id);
+  else if (t.jenis === 'tulis') { curWrIdx = t.id; bukaWriting(); }
+  else bukaModul(t.jenis, t.id);
+}
+
+/* cadangan seterusnya berdasarkan pembelajaran terakhir */
+function cadanganSeterusnya() {
+  const due = (typeof srsDue === 'function') ? srsDue().length : 0;
+  const t = S.terakhir;
+  if (!t) return { teks: 'Mulakan dengan Level 1: Vokal Asas', aksi: () => bukaModul('level', 1), butang: 'Mula Level 1' };
+  if (due >= 3) return { teks: `ada ${due} perkataan menunggu ulang kaji berjarak`, aksi: () => mulaUlangKaji(), butang: 'Ulang Kaji' };
+  if (t.jenis === 'level') {
+    const sudah = S.selesai && S.selesai['level-' + t.id];
+    if (sudah) {
+      const depan = levelsData.find(l => l.id > t.id && !(S.selesai && S.selesai['level-' + l.id]));
+      if (depan) return { teks: 'teruskan ke ' + depan.title, aksi: () => bukaModul('level', depan.id), butang: 'Level Seterusnya' };
+    }
+    return { teks: 'sambung ' + t.tajuk + ' dan cuba kuiznya', aksi: () => bukaTerakhirSasaran(t), butang: 'Sambung' };
+  }
+  if (t.jenis === 'baca') return { teks: 'cuba kisah bacaan lain di Reading Lab', aksi: () => { bukaSkim('scr-baca'); renderBacaSenarai(); }, butang: 'Reading Lab' };
+  if (t.jenis === 'conv') return { teks: 'ulang latihan perbualan ' + t.tajuk + ' dengan tahap lebih sukar', aksi: () => bukaTerakhirSasaran(t), butang: 'Sambung' };
+  return { teks: 'sambung ' + t.tajuk, aksi: () => bukaTerakhirSasaran(t), butang: 'Sambung' };
+}
+let _cadangan = null;
+function aksiSapaSambung() { if (_cadangan) _cadangan.aksi(); }
+
+function teksSapaan() {
+  const nama = (S.nama || 'Pelajar').split(' ')[0];
+  const t = S.terakhir;
+  _cadangan = cadanganSeterusnya();
+  let baris = `${salamMasa()}, ${nama}! Apa khabar hari ini?`;
+  let lalu = t ? `Kali terakhir awak belajar ${t.tajuk} (${masaLalu(t.ts)}).` : 'Selamat datang! Jom mulakan pelajaran pertama awak.';
+  let jom = t ? `Cadangan: ${_cadangan.teks}.` : 'Cadangan: ' + _cadangan.teks + '.';
+  return { baris, lalu, jom, nama };
+}
+
+const MOOD_JAWAPAN = {
+  baik:  { ms: 'Bagus! Jom manfaatkan semangat itu untuk belajar.', ko: '좋아요! 같이 공부해요!' },
+  biasa: { ms: 'Tak apa. Sikit-sikit pun jadi, cuba lima minit sahaja.', ko: '괜찮아요. 천천히 해요.' },
+  penat: { ms: 'Faham. Hari ini cukup ulang kaji ringan sahaja. Awak hebat sudah buka aplikasi ini!', ko: '힘내세요! 조금만 해요.' }
+};
+
+function renderSapa() {
+  const el = document.getElementById('kad-sapa');
+  if (!el) return;
+  const x = teksSapaan();
+  const hari = new Date().toDateString();
+  const mood = S.mood && S.mood.hari === hari ? S.mood.nilai : null;
+  el.innerHTML = `
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div id="mascot-sapa" class="apung" style="flex-shrink:0;">${maskotKu(64)}</div>
+      <div style="min-width:0;flex:1;">
+        <div style="font-weight:900;font-size:15px;color:var(--nv);">${x.baris}</div>
+        <div style="font-size:13px;font-weight:700;color:#334155;margin-top:4px;">${x.lalu}</div>
+        <div style="font-size:13px;font-weight:800;color:#B84A62;margin-top:2px;">${x.jom}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+      ${[['baik', '😄 Baik'], ['biasa', '😐 Biasa'], ['penat', '😴 Penat']].map(m =>
+        `<button class="mood-pil ${mood === m[0] ? 'pilih' : ''}" onclick="jawabMood('${m[0]}')">${m[1]}</button>`).join('')}
+    </div>
+    <div id="sapa-jawab" style="font-size:13px;font-weight:800;color:var(--nv);min-height:18px;margin-top:6px;">${mood ? MOOD_JAWAPAN[mood].ms : ''}</div>
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button class="tb sm" style="flex:1;" onclick="aksiSapaSambung()">${_cadangan.butang}</button>
+      <button class="tb pt sm" onclick="sapaSuara()" aria-label="Dengar sapaan"><span class="ms">volume_up</span></button>
+      <button class="tb pt sm" onclick="bukaProfil()" aria-label="Tukar avatar"><span class="ms">face</span></button>
+    </div>`;
+}
+
+/* --- suara: dibina berasingan, TIDAK menyentuh speakKo --- */
+function _adaSuara(awalan) {
+  try { return window.speechSynthesis.getVoices().some(v => (v.lang || '').toLowerCase().indexOf(awalan) === 0); } catch (e) { return false; }
+}
+function _cakap(teks, lang) {
+  const u = new SpeechSynthesisUtterance(teks);
+  u.lang = lang; u.rate = lang === 'ko-KR' ? 0.9 : 1;
+  window.speechSynthesis.speak(u);
+}
+function sapaSuara(jenis, teksMs, teksKo) {
+  if (!S.audio) { toast('Audio dimatikan. Hidupkan di Profil.'); return; }
+  if (!window.speechSynthesis) return;
+  const x = teksSapaan();
+  const jam = new Date().getHours();
+  const ko = teksKo || ((jam < 11 ? '좋은 아침이에요!' : '안녕하세요!') + ' 오늘 기분이 어때요?');
+  const ms = teksMs || `${x.baris} ${x.lalu} ${x.jom}`;
+  try {
+    window.speechSynthesis.cancel();
+    _cakap(ko, 'ko-KR');
+    const lang = _adaSuara('ms') ? 'ms-MY' : (_adaSuara('id') ? 'id-ID' : null);
+    if (lang) _cakap(ms, lang);
+  } catch (e) {}
+}
+function jawabMood(m) {
+  S.mood = { hari: new Date().toDateString(), nilai: m };
+  saveState();
+  renderSapa();
+  bunyiKesan('klik');
+  sapaSuara('mood', MOOD_JAWAPAN[m].ms, MOOD_JAWAPAN[m].ko);
+}
+
+/* sapaan harian: sekali sehari, pada sentuhan pertama di skrin utama (pelayar tidak benarkan suara tanpa sentuhan) */
+document.addEventListener('pointerdown', function () {
+  try {
+    if (S.sapaSuara === false || !S.audio) return;
+    const aktif = document.querySelector('.screen.active');
+    if (!aktif || aktif.id !== 'scr-home') return;
+    const hari = new Date().toDateString();
+    if (S.sapaHari === hari) return;
+    S.sapaHari = hari; saveState();
+    sapaSuara();
+  } catch (e) {}
+}, { passive: true });
 
 /* Bunyi Kesan (betul / salah / markah) - dijana dengan Web Audio, tiada fail luar.
    Berasingan sepenuhnya daripada speakKo (sebutan Korea). */
@@ -4920,6 +5169,7 @@ function masukApp() {
 }
 
 function kemasKiniHUD() {
+  try { renderSapa(); } catch (e) {}
   document.getElementById('hud-xp').textContent = S.xp + ' XP';
   document.getElementById('hud-streak').textContent = S.streak + ' Hari';
   document.getElementById('home-greet').textContent = 'Hai, ' + S.nama.split(' ')[0] + '!';
@@ -4928,10 +5178,8 @@ function kemasKiniHUD() {
 
 /* Render Senarai */
 function initRender() {
-  document.getElementById('mascot-hero').innerHTML = buatMaskot(132, 0, '#DF92A3', 'senyum');
-  document.getElementById('mascot-home').innerHTML = buatMaskot(86, 2, '#FFFFFF', 'senyum');
-  document.getElementById('mascot-study').innerHTML = buatMaskot(44, 3, '#F2C4CE', 'senyum');
-  document.getElementById('mascot-profil').innerHTML = buatMaskot(92, 1, '#DF92A3', 'senyum');
+  terapTema();
+  pasangMaskot();
 
   // Jadual Pengenalan
   document.getElementById('tbl-konsonan').innerHTML = konsonanAsas.map(r =>
@@ -5058,6 +5306,7 @@ function bukaModul(jenis, id) {
   }
   if (!obj) return;
   curModul = { key: jenis + '-' + id, data: obj, back, badge };
+  catatTerakhir(jenis, id, obj.title || obj.id);
   curStudyIdx = 0;
   paparKadStudy();
   bukaSkim('scr-study');
@@ -6940,6 +7189,7 @@ function bukaBaca(id) {
   const b = bacaCari(id);
   if (!b) return;
   bc.id = id; bc.jawab = {};
+  catatTerakhir('baca', id, b.ko);
   if (S.bacaPil) { bc.rumi = S.bacaPil.rumi !== false; bc.ms = !!S.bacaPil.ms; }
   bukaSkim('scr-baca-isi');
   paparBaca();
@@ -7835,6 +8085,7 @@ function bukaWriting() {
 
 function pilihWriting(i) {
   curWrIdx = i;
+  try { catatTerakhir('tulis', i, 'Writing Lab ' + writingData[i].char); } catch (e) {}
   bukaWriting();
 }
 
@@ -7974,6 +8225,7 @@ function bukaProfil() {
   const sw = document.getElementById('suis-audio');
   sw.classList.toggle('on', S.audio);
   sw.setAttribute('aria-checked', S.audio);
+  renderPilihanProfil();
   const sk = document.getElementById('suis-kesan');
   if (sk) { sk.classList.toggle('on', S.kesan !== false); sk.setAttribute('aria-checked', S.kesan !== false); }
 }
@@ -8038,11 +8290,8 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script>
-/* PWA: daftar service worker supaya aplikasi boleh dipasang & dibuka tanpa internet */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
 </script>
 </body>
