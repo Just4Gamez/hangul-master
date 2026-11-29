@@ -1,0 +1,17 @@
+{
+  "name": "Hangul Master",
+  "short_name": "Hangul Master",
+  "description": "Belajar Bahasa Korea dalam Bahasa Melayu: level, perbualan, bacaan, Grammar Lab dan Writing Lab.",
+  "lang": "ms",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10203D",
+  "theme_color": "#10203D",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
