@@ -4760,66 +4760,62 @@ function _gelap(hex, f) {
   const c = v => Math.max(0, Math.min(255, Math.round(v * f)));
   return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
 }
+let _mskId = 0;
+function _terang(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = v => Math.round(v + (255 - v) * f);
+  return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
+}
 function buatMaskot(w, bentukIdx = 0, warna = '#DF92A3', ekspresi = 'senyum') {
   const NAMA_BENTUK = ['beruang', 'kucing', 'arnab', 'bintang', 'jambul', 'katak', 'itik', 'panda'];
   const T = typeof bentukIdx === 'string' ? Math.max(0, NAMA_BENTUK.indexOf(bentukIdx)) : (bentukIdx % 5);
-  const k = w / 64, H = w * 0.84, NV = '#0D192E';
-  const kepala = `radial-gradient(circle at 34% 26%, #fff 0, ${warna} 34%, ${_gelap(warna, .78)} 100%)`;
-  const telinga = (kiri) => {
-    const t = T;
-    const sisi = kiri ? 'left' : 'right', arah = kiri ? -1 : 1;
-    const dalam = _gelap(warna, 1.0);
-    if (t === 2) { // arnab
-      return `<div style="position:absolute;${sisi}:${14*k}px;top:${-14*k}px;width:${15*k}px;height:${30*k}px;background:radial-gradient(circle at 35% 25%,#fff 0,${warna} 40%,${_gelap(warna,.8)} 100%);border:${2.5*k}px solid ${NV};border-radius:50%;transform:rotate(${arah*10}deg);z-index:0;"><div style="position:absolute;left:25%;top:18%;width:50%;height:60%;background:#F7B6C5;border-radius:50%;"></div></div>`;
-    }
-    if (t === 1) { // kucing
-      return `<div style="position:absolute;${sisi}:${6*k}px;top:${-2*k}px;width:${20*k}px;height:${20*k}px;background:radial-gradient(circle at 35% 30%,#fff 0,${warna} 45%,${_gelap(warna,.8)} 100%);border:${2.5*k}px solid ${NV};border-radius:${4*k}px ${14*k}px ${4*k}px ${14*k}px;transform:rotate(${kiri?-12:78}deg);z-index:0;"></div>`;
-    }
-    if (t === 5) { // katak: bonjol mata di atas kepala
-      return `<div style="position:absolute;${sisi}:${9*k}px;top:${-5*k}px;width:${21*k}px;height:${21*k}px;background:radial-gradient(circle at 35% 30%,#fff 0,${warna} 45%,${_gelap(warna,.8)} 100%);border:${2.5*k}px solid ${NV};border-radius:50%;z-index:0;"></div>`;
-    }
-    if (t === 7) { // panda: telinga hitam
-      return `<div style="position:absolute;${sisi}:${4*k}px;top:${-1*k}px;width:${19*k}px;height:${19*k}px;background:radial-gradient(circle at 35% 30%,#4A5878 0,#1F2A44 60%,${NV} 100%);border:${2.5*k}px solid ${NV};border-radius:50%;z-index:0;"></div>`;
-    }
-    if (t === 3 || t === 4 || t === 6) return '';
-    // beruang
-    return `<div style="position:absolute;${sisi}:${4*k}px;top:${-1*k}px;width:${19*k}px;height:${19*k}px;background:radial-gradient(circle at 35% 30%,#fff 0,${warna} 45%,${_gelap(warna,.8)} 100%);border:${2.5*k}px solid ${NV};border-radius:50%;z-index:0;"><div style="position:absolute;left:28%;top:28%;width:44%;height:44%;background:#F7B6C5;border-radius:50%;"></div></div>`;
-  };
-  const hiasan = (T === 3)
-    ? `<div style="position:absolute;left:50%;top:${-9*k}px;width:${3*k}px;height:${12*k}px;background:${NV};transform:translateX(-50%);z-index:0;"></div><div style="position:absolute;left:50%;top:${-17*k}px;width:${10*k}px;height:${10*k}px;background:radial-gradient(circle at 35% 30%,#fff,#FFD23F 55%,#E0A800);border:${2*k}px solid ${NV};border-radius:50%;transform:translateX(-50%);z-index:0;"></div>`
-    : (T === 6)
-    ? `<div style="position:absolute;left:44%;top:${-8*k}px;width:${5*k}px;height:${12*k}px;background:${_gelap(warna,.9)};border:${2*k}px solid ${NV};border-radius:50% 50% 0 50%;transform:rotate(-20deg);z-index:0;"></div><div style="position:absolute;left:52%;top:${-6*k}px;width:${5*k}px;height:${10*k}px;background:${_gelap(warna,.9)};border:${2*k}px solid ${NV};border-radius:50% 50% 50% 0;transform:rotate(22deg);z-index:0;"></div>`
-    : (T === 4)
-    ? `<div style="position:absolute;left:46%;top:${-6*k}px;width:${9*k}px;height:${14*k}px;background:${_gelap(warna,.85)};border:${2.2*k}px solid ${NV};border-radius:50% 50% 50% 0;transform:rotate(25deg);z-index:0;"></div>`
-    : '';
-
-  const mata = ekspresi === 'sedih'
-    ? [0,1].map(()=>`<div style="width:${11*k}px;height:${4*k}px;background:${NV};border-radius:${4*k}px;"></div>`).join('')
-    : [0,1].map((_, mi)=>`<div style="position:relative;width:${13*k}px;height:${17*k}px;background:radial-gradient(circle at 40% 30%,#2B3F66 0,${NV} 70%);border-radius:50%;box-shadow:0 ${1.2*k}px 0 rgba(255,255,255,.35);">
-        ${T === 7 ? `<div style="position:absolute;left:${-5*k}px;top:${-5*k}px;width:${23*k}px;height:${27*k}px;background:#1F2A44;border-radius:50%;transform:rotate(${mi ? -22 : 22}deg);z-index:-1;"></div>` : ''}
-        <div style="position:absolute;left:${2.2*k}px;top:${2.2*k}px;width:${5*k}px;height:${5*k}px;background:#fff;border-radius:50%;"></div>
-        <div style="position:absolute;right:${2*k}px;bottom:${3*k}px;width:${2.6*k}px;height:${2.6*k}px;background:#fff;border-radius:50%;opacity:.9;"></div></div>`).join('');
-
-  const mulut = (T === 6 && ekspresi !== 'sedih')
-    ? `<div style="width:${19*k}px;height:${10*k}px;background:radial-gradient(circle at 40% 25%,#FFD08A 0,#FF9F1C 70%);border:${2.2*k}px solid ${NV};border-radius:50%;margin-top:${2*k}px;"></div>`
-    : ekspresi === 'sedih'
-    ? `<div style="width:${12*k}px;height:${6*k}px;border:${2.4*k}px solid ${NV};border-bottom:none;border-radius:${12*k}px ${12*k}px 0 0;margin-top:${5*k}px;"></div>`
-    : `<div style="width:${13*k}px;height:${8*k}px;background:#8A2D45;border:${2.2*k}px solid ${NV};border-top:none;border-radius:0 0 ${13*k}px ${13*k}px;margin-top:${3*k}px;overflow:hidden;position:relative;"><div style="position:absolute;left:25%;bottom:-${1*k}px;width:50%;height:${5*k}px;background:#FF8FA8;border-radius:50%;"></div></div>`;
-
-  const pipi = (sisi) => `<div style="position:absolute;${sisi}:${H*0.09}px;top:${H*0.56}px;width:${11*k}px;height:${7*k}px;background:radial-gradient(circle,#FF7C9A 0,rgba(255,124,154,.0) 75%);border-radius:50%;"></div>`;
-
-  return `<div style="position:relative;width:${w}px;height:${w}px;flex-shrink:0;" aria-hidden="true">
-    <div style="position:absolute;left:12%;right:12%;bottom:${1*k}px;height:${7*k}px;background:radial-gradient(ellipse,rgba(13,25,46,.38) 0,rgba(13,25,46,0) 70%);"></div>
-    <div style="position:absolute;left:${(w-H)/2}px;bottom:${5*k}px;width:${H}px;height:${H*0.9}px;">
-      ${telinga(true)}${telinga(false)}${hiasan}
-      <div style="position:absolute;inset:0;z-index:1;background:${kepala};border:${2.6*k}px solid ${NV};border-radius:50% 50% 48% 48% / 55% 55% 45% 45%;box-shadow:inset ${-4*k}px ${-6*k}px ${8*k}px rgba(13,25,46,.22), 0 ${3.5*k}px 0 ${NV};display:flex;flex-direction:column;align-items:center;justify-content:center;">
-        <div style="position:absolute;left:18%;top:10%;width:30%;height:16%;background:rgba(255,255,255,.7);border-radius:50%;transform:rotate(-24deg);filter:blur(${0.6*k}px);"></div>
-        <div style="display:flex;gap:${9*k}px;margin-top:${6*k}px;">${mata}</div>
-        ${mulut}
-        ${pipi('left')}${pipi('right')}
-      </div>
-    </div>
-  </div>`;
+  const id = 'mk' + (++_mskId);
+  const lt = _terang(warna, .6), dk = _gelap(warna, .82), ol = _gelap(warna, .48);
+  const INK = '#3A2430', PINK = '#FF9DB5', sad = ekspresi === 'sedih';
+  const G = `url(#${id}g)`;
+  const defs = `<defs><radialGradient id="${id}g" cx="34%" cy="26%" r="85%"><stop offset="0" stop-color="${lt}"/><stop offset=".5" stop-color="${warna}"/><stop offset="1" stop-color="${dk}"/></radialGradient></defs>`;
+  const kulit = (sv) => `fill="${G}" stroke="${ol}" stroke-width="2.6" stroke-linejoin="round" ${sv || ''}`;
+  const mata = (x, y, rx = 5.2, ry = 6, warnaMata = INK) =>
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${warnaMata}"/><circle cx="${x - 1.9}" cy="${y - 2.6}" r="2.2" fill="#fff"/><circle cx="${x + 2.1}" cy="${y + 2.3}" r="1" fill="#fff" opacity=".9"/>`;
+  const mulutW = (y) => sad
+    ? `<path d="M45 ${y + 3} Q50 ${y - 3} 55 ${y + 3}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><path d="M33 ${y - 9} q-2 6 0 9" fill="#8EC9FF" stroke="none"/>`
+    : `<path d="M44.5 ${y} Q47.25 ${y + 4.6} 50 ${y} Q52.75 ${y + 4.6} 55.5 ${y}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const pipi = (a, b, y) => `<ellipse cx="${a}" cy="${y}" rx="7" ry="4.4" fill="${PINK}" opacity=".6"/><ellipse cx="${b}" cy="${y}" rx="7" ry="4.4" fill="${PINK}" opacity=".6"/>`;
+  const kilau = `<ellipse cx="31" cy="38" rx="10" ry="4.6" fill="#fff" opacity=".5" transform="rotate(-24 31 38)"/>`;
+  const hidung = `<path d="M47.4 61.6 Q50 60.4 52.6 61.6 Q51.6 64.6 50 65 Q48.4 64.6 47.4 61.6 Z" fill="${PINK}" stroke="${ol}" stroke-width="1" stroke-linejoin="round"/>`;
+  const kepala = `<ellipse cx="50" cy="58" rx="39" ry="33" ${kulit()}/>`;
+  let belakang = '', depan = '', muka = '';
+  const mataBiasa = mata(35, 57) + mata(65, 57);
+  if (T === 0) { // beruang
+    belakang = [20, 80].map(x => `<circle cx="${x}" cy="30" r="12.5" ${kulit()}/><circle cx="${x}" cy="31" r="6.5" fill="${_terang(warna, .7)}"/>`).join('');
+    muka = `<ellipse cx="50" cy="67" rx="14" ry="10" fill="${_terang(warna, .78)}"/><ellipse cx="50" cy="62.6" rx="4" ry="2.9" fill="${INK}"/><path d="M50 65.4 V68.2" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>` + (sad ? `<path d="M44.5 72.5 Q50 67.5 55.5 72.5" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>` : `<path d="M44.5 68.4 Q47.25 72.8 50 68.2 Q52.75 72.8 55.5 68.4" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`) + mataBiasa;
+  } else if (T === 1) { // kucing
+    belakang = [[14, 44, 18, 12, 44, 27, 20, 38, 21.5, 19, 35, 28], [86, 44, 82, 12, 56, 27, 80, 38, 78.5, 19, 65, 28]].map(p => `<path d="M${p[0]} ${p[1]} L${p[2]} ${p[3]} L${p[4]} ${p[5]} Z" ${kulit()}/><path d="M${p[6]} ${p[7]} L${p[8]} ${p[9]} L${p[10]} ${p[11]} Z" fill="${PINK}" opacity=".85"/>`).join('');
+    const wk = [[14, 64, 3, 61], [14, 69, 3, 70], [86, 64, 97, 61], [86, 69, 97, 70]].map(l => `<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="${ol}" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>`).join('');
+    muka = wk + hidung + mulutW(67.5) + mataBiasa;
+  } else if (T === 2) { // arnab
+    belakang = [[34, -8], [66, 8]].map(p => `<g transform="rotate(${p[1]} ${p[0]} 24)"><ellipse cx="${p[0]}" cy="20" rx="9.5" ry="22" ${kulit()}/><ellipse cx="${p[0]}" cy="22" rx="4.6" ry="15" fill="${PINK}" opacity=".7"/></g>`).join('');
+    muka = hidung + mulutW(67.5) + (sad ? '' : `<rect x="47.2" y="70.6" width="5.6" height="5" rx="1.6" fill="#fff" stroke="${ol}" stroke-width="1.2"/>`) + mataBiasa;
+  } else if (T === 3) { // bintang
+    const pts = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 24 : 47, a = -Math.PI / 2 + i * Math.PI / 5; pts.push((50 + r * Math.cos(a)).toFixed(1) + ',' + (56 + r * Math.sin(a)).toFixed(1)); }
+    const bd = `M${pts.join(' L')} Z`;
+    return `<div style="position:relative;width:${w}px;height:${w}px;flex-shrink:0;" aria-hidden="true"><svg viewBox="0 0 100 100" width="${w}" height="${w}" style="overflow:visible;filter:drop-shadow(0 ${w * .03}px ${w * .03}px rgba(13,25,46,.35));">${defs}<path d="${bd}" fill="${ol}" stroke="${ol}" stroke-width="13" stroke-linejoin="round"/><path d="${bd}" fill="${G}" stroke="${G}" stroke-width="8" stroke-linejoin="round"/><ellipse cx="38" cy="30" rx="8" ry="3.6" fill="#fff" opacity=".55" transform="rotate(-30 38 30)"/>${mata(41, 55, 4.6, 5.4)}${mata(59, 55, 4.6, 5.4)}${pipi(33, 67, 62)}${mulutW(61.5).replace(/Q47\.25|Q52\.75/g, m => m)}</svg></div>`;
+  } else if (T === 4) { // pucuk
+    belakang = `<path d="M50 28 Q50 20 50 14" stroke="#3E8A4C" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M50 17 C38 3 22 8 27 21 C37 24 46 22 50 17 Z" fill="#7ED58A" stroke="#3E8A4C" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 17 C62 3 78 8 73 21 C63 24 54 22 50 17 Z" fill="#9BE8A5" stroke="#3E8A4C" stroke-width="2.2" stroke-linejoin="round"/>`;
+    muka = mulutW(66.5) + mataBiasa;
+  } else if (T === 5) { // katak
+    belakang = [30, 70].map(x => `<circle cx="${x}" cy="31" r="14" ${kulit()}/>`).join('');
+    muka = [30, 70].map(x => `<circle cx="${x}" cy="31" r="8.2" fill="#fff"/><circle cx="${x}" cy="32" r="4.6" fill="${INK}"/><circle cx="${x - 1.6}" cy="30" r="1.8" fill="#fff"/>`).join('') + `<circle cx="46" cy="58" r="1.2" fill="${ol}"/><circle cx="54" cy="58" r="1.2" fill="${ol}"/>` + (sad ? `<path d="M40 72 Q50 64 60 72" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>` : `<path d="M36 65 Q50 79 64 65" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`);
+  } else if (T === 6) { // itik
+    belakang = `<path d="M44 27 Q42 15 36 16 Q40 22 40 28 Z M52 26 Q54 12 61 13 Q56 20 57 27 Z" fill="${warna}" stroke="${ol}" stroke-width="2" stroke-linejoin="round"/>`;
+    muka = `<ellipse cx="50" cy="67" rx="11.5" ry="6.6" fill="#FFB43A" stroke="#C9740F" stroke-width="1.8"/><path d="M41 66.4 Q50 69.4 59 66.4" fill="none" stroke="#C9740F" stroke-width="1.6" stroke-linecap="round"/>` + mata(33, 55) + mata(67, 55);
+  } else { // panda
+    belakang = [20, 80].map(x => `<circle cx="${x}" cy="30" r="12" fill="#2B2F45" stroke="#14172A" stroke-width="2.6"/>`).join('');
+    depan = '';
+    muka = `<ellipse cx="35" cy="58" rx="9.5" ry="11.5" fill="#2B2F45" transform="rotate(22 35 58)"/><ellipse cx="65" cy="58" rx="9.5" ry="11.5" fill="#2B2F45" transform="rotate(-22 65 58)"/>` + mata(35, 57, 4.8, 5.6, '#14172A') + mata(65, 57, 4.8, 5.6, '#14172A') + `<ellipse cx="50" cy="66" rx="4.2" ry="3" fill="#2B2F45"/>` + (sad ? `<path d="M44.5 74 Q50 69 55.5 74" fill="none" stroke="#2B2F45" stroke-width="2.2" stroke-linecap="round"/>` : `<path d="M44.5 69.6 Q47.25 74 50 69.4 Q52.75 74 55.5 69.6" fill="none" stroke="#2B2F45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`);
+  }
+  const alas = `<ellipse cx="50" cy="94" rx="30" ry="4" fill="rgba(13,25,46,.28)"/>`;
+  return `<div style="position:relative;width:${w}px;height:${w}px;flex-shrink:0;" aria-hidden="true"><svg viewBox="0 0 100 100" width="${w}" height="${w}" style="overflow:visible;filter:drop-shadow(0 ${w * .025}px ${w * .03}px rgba(13,25,46,.3));">${defs}${alas}${belakang}${kepala}${kilau}${pipi(21, 79, 68)}${muka}</svg></div>`;
 }
 
 function toast(msg) {

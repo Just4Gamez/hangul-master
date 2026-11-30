@@ -1,4 +1,5 @@
-const VERSI = 'hangul-master-v1';
+/* Hangul Master - service worker (offline). Tukar VERSI bila fail aplikasi dikemas kini. */
+const VERSI = 'hangul-master-v2';
 const FAIL_UTAMA = ['./', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
@@ -18,6 +19,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
+  // Fon & ikon Google: simpan selepas dimuat sekali, guna semula bila tiada internet
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith(
       caches.open(VERSI).then(c => c.match(req).then(hit => {
@@ -30,6 +32,7 @@ self.addEventListener('fetch', e => {
 
   if (url.origin !== location.origin) return;
 
+  // Fail aplikasi: ambil versi terkini bila ada internet, kalau tiada guna simpanan
   e.respondWith(
     fetch(req).then(res => {
       if (res && res.status === 200) { const salin = res.clone(); caches.open(VERSI).then(c => c.put(req, salin)); }
