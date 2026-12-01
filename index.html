@@ -396,6 +396,32 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
           <span class="ms" style="color:var(--nv);">chevron_right</span>
         </div>
 
+        <div class="cd1" onclick="bukaUjian()">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:48px;height:48px;border-radius:16px;background:var(--hj);color:var(--pt);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span class="ms">military_tech</span>
+            </div>
+            <div>
+              <div style="font-weight:800;font-size:16px;color:var(--nv);">Ujian Kemahiran</div>
+              <div style="font-size:12px;font-weight:700;color:#475569;">Ujian mendengar &amp; bertutur setiap level (lulus untuk naik)</div>
+            </div>
+          </div>
+          <span class="ms" style="color:var(--nv);">chevron_right</span>
+        </div>
+
+        <div class="cd1" onclick="bukaWorksheet()">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:48px;height:48px;border-radius:16px;background:var(--dp2);color:var(--nv);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span class="ms">print</span>
+            </div>
+            <div>
+              <div style="font-weight:800;font-size:16px;color:var(--nv);">Worksheet PDF (Cetak)</div>
+              <div style="font-size:12px;font-weight:700;color:#475569;">Lembaran abjad, suku kata &amp; ayat untuk latihan menulis</div>
+            </div>
+          </div>
+          <span class="ms" style="color:var(--nv);">chevron_right</span>
+        </div>
+
         <div class="cd1" onclick="bukaSkim('scr-grammar')">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="width:48px;height:48px;border-radius:16px;background:var(--dp);color:var(--pt);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -542,12 +568,60 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
       <div id="list-grammar" style="display:flex;flex-direction:column;gap:12px;"></div>
     </section>
 
+    <!-- 7b. UJIAN KEMAHIRAN -->
+    <section id="scr-ujian" class="screen bg-navy-dots">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <button class="rb" onclick="bukaSkim('scr-home')" aria-label="Kembali"><span class="ms">arrow_back</span></button>
+        <h2 class="jd1">Ujian Kemahiran</h2>
+        <div class="rb ghost" aria-hidden="true"></div>
+      </div>
+      <div class="kt kr" style="padding:12px;">
+        <div style="font-weight:800;font-size:14px;color:var(--nv);">Cara ujian berfungsi</div>
+        <p class="isi1" style="font-size:12.5px;margin-top:4px;">Setiap level ada <b>Ujian Mendengar</b> (20 soalan, lulus 70%) dan <b>Ujian Bertutur</b> (20 soalan, lulus 60%). Lulus <b>kedua-duanya</b> untuk buka ujian level seterusnya. Boleh cuba berulang kali. Ada juga <b>Latihan</b> tanpa markah.</p>
+      </div>
+      <div id="uj-senarai" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <section id="scr-ujian-level" class="screen bg-navy-dots">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <button class="rb" onclick="bukaSkim('scr-ujian')" aria-label="Kembali"><span class="ms">arrow_back</span></button>
+        <h2 class="jd1" id="ujl-tajuk">Level 1</h2>
+        <div class="rb ghost" aria-hidden="true"></div>
+      </div>
+      <div id="ujl-isi" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+    <section id="scr-ujian-run" class="screen bg-navy-dots">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <button class="rb" onclick="ujTutup()" aria-label="Tutup"><span class="ms">close</span></button>
+        <h2 class="jd1" id="uj-kira">Soalan 1/20</h2>
+        <div class="pil-hud" style="background:var(--dp2);color:var(--nv);"><span class="ms" style="font-size:18px;">check_circle</span><span id="uj-skor">0</span></div>
+      </div>
+      <div class="bar1"><div id="uj-bar" class="bar1-isi" style="width:0%;"></div></div>
+      <div id="uj-kad" class="kt" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;"></div>
+      <div id="uj-aksi" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <!-- 7c. WORKSHEET PDF -->
+    <section id="scr-worksheet" class="screen bg-navy-dots">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <button class="rb" onclick="bukaSkim('scr-home')" aria-label="Kembali"><span class="ms">arrow_back</span></button>
+        <h2 class="jd1">Worksheet PDF</h2>
+        <div class="rb ghost" aria-hidden="true"></div>
+      </div>
+      <div class="kt kr" style="padding:12px;">
+        <div style="font-weight:800;font-size:14px;color:var(--nv);">Lembaran latihan menulis (boleh cetak)</div>
+        <p class="isi1" style="font-size:12.5px;margin-top:4px;">Ketuk lembaran untuk buka PDF, kemudian cetak atau simpan. Cetak pada kertas <b>A4</b>, skala <b>100%</b>. Cetak seberapa banyak yang perlu.</p>
+      </div>
+      <div id="ws-senarai" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
     <!-- 8. WRITING LAB (KANVAS INTERAKTIF) -->
     <section id="scr-writing" class="screen bg-cream-dots">
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <button class="rb" onclick="bukaSkim('scr-home')" aria-label="Kembali"><span class="ms">arrow_back</span></button>
         <h2 class="jd2">Writing Lab</h2>
-        <button class="rb nv" onclick="bunyiWriting()" aria-label="Dengar Audio"><span class="ms">volume_up</span></button>
+        <div class="rb ghost" aria-hidden="true"></div>
       </div>
 
       <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;flex-shrink:0;" id="writing-kat"></div>
@@ -582,6 +656,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
 
         <div style="display:flex;gap:10px;width:100%;">
           <button class="tb pt sm" style="flex:1;" onclick="wrUlang()"><span class="ms">refresh</span> Ulang</button>
+          <button class="tb sm" style="flex:1;" onclick="bunyiWriting()" aria-label="Dengar Audio"><span class="ms">volume_up</span> Dengar</button>
           <button class="tb nv sm" style="flex:1;" onclick="gerakWriting(1)">Seterusnya <span class="ms">arrow_forward</span></button>
         </div>
       </div>
@@ -592,7 +667,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <button class="rb" onclick="kembaliDariStudy()" aria-label="Tutup"><span class="ms">close</span></button>
         <span class="jam1" id="st-count">1 / 30</span>
-        <button class="rb pt" onclick="bunyiStudy()" aria-label="Dengar Sebutan"><span class="ms">volume_up</span></button>
+        <div class="rb ghost" aria-hidden="true"></div>
       </div>
 
       <div class="kt" style="display:flex;flex-direction:column;gap:14px;">
@@ -606,9 +681,12 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
           <div id="st-rumi" style="font-weight:800;font-size:16px;color:#B84A62;">a</div>
         </div>
 
-        <div style="border-top:2px dashed #CBD5E1;padding-top:10px;">
-          <span class="mn" style="font-size:11px;color:#64748B;">Maksud / Terjemahan</span>
-          <div id="st-desc" style="font-family:'Lilita One',cursive;font-size:24px;color:var(--nv);margin-top:2px;">Bunyi 'a'</div>
+        <div style="border-top:2px dashed #CBD5E1;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="min-width:0;flex:1;">
+            <span class="mn" style="font-size:11px;color:#64748B;">Maksud / Terjemahan</span>
+            <div id="st-desc" style="font-family:'Lilita One',cursive;font-size:24px;color:var(--nv);margin-top:2px;">Bunyi 'a'</div>
+          </div>
+          <button class="rb pt" style="width:68px;height:68px;flex-shrink:0;" onclick="bunyiStudy()" aria-label="Dengar Sebutan"><span class="ms" style="font-size:34px;">volume_up</span></button>
         </div>
 
         <div class="kt kr" style="padding:12px;">
@@ -646,7 +724,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
       <div class="kt" style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;">
         <span id="qz-arahan" class="mn" style="color:#64748B;">Pilih maksud atau sebutan yang tepat</span>
         <div id="qz-soalan" class="hangul" style="font-size:32px;font-weight:900;color:var(--nv);line-height:1.3;">사과</div>
-        <button class="rb nv" onclick="bunyiKuiz()" aria-label="Dengar Audio Soalan"><span class="ms">volume_up</span></button>
+        <button class="rb nv" style="width:68px;height:68px;" onclick="bunyiKuiz()" aria-label="Dengar Audio Soalan"><span class="ms" style="font-size:34px;">volume_up</span></button>
       </div>
 
       <div id="qz-opsi" style="display:flex;flex-direction:column;gap:10px;"></div>
@@ -659,7 +737,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:3
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <button class="rb" onclick="tutupRP()" aria-label="Tutup Latihan"><span class="ms">close</span></button>
         <h2 class="jd1" id="rp-kira">Giliran 1/4</h2>
-        <button class="rb pt" onclick="rpDengarSemula()" aria-label="Dengar Semula"><span class="ms">volume_up</span></button>
+        <div class="rb ghost" aria-hidden="true"></div>
       </div>
       <div class="kt" style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
         <div id="rp-peranan" style="font-weight:800;font-size:13px;color:var(--nv);"></div>
@@ -4684,6 +4762,7 @@ const defaultState = {
   srs: {},
   tulis: {},
   rp: {},
+  ujian: {},
   rpTahap: 1,
   baca: {},
   kesan: true,
@@ -5135,6 +5214,7 @@ function bukaSkim(id) {
   if (id !== 'scr-quiz') clearTimeout(timerKuiz);
   if (id !== 'scr-writing' && typeof wr !== 'undefined') clearInterval(wr.timerDemo);
   if (id !== 'scr-roleplay' && typeof RP !== 'undefined' && RP) rpHenti();
+  if (id !== 'scr-ujian-run' && typeof ujHenti === 'function' && typeof UJ !== 'undefined' && UJ) ujHenti();
   if (id !== 'scr-baca-isi' && typeof bacaHenti === 'function' && typeof bc !== 'undefined' && bc.main) bacaHenti();
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const target = document.getElementById(id);
@@ -5622,6 +5702,337 @@ function tamatKuiz(habisNyawa) {
 
 function bunyiKuiz() {
   speakKo(curQuiz[curQuizIdx].char);
+}
+
+/* ================= UJIAN KEMAHIRAN (MENDENGAR & BERTUTUR) ================= */
+const UJ_N = 20, UJ_LATIHAN_N = 10, UJ_LULUS_DENGAR = 0.7, UJ_LULUS_TUTUR = 0.6, UJ_CUBA_MAX = 2;
+const UJ_TIER_NAMA = ['', 'Permulaan', 'Pertengahan', 'Lancar'];
+let UJ = null;
+
+function ujLevel(l) { return levelsData.find(x => x.id === l); }
+function ujRekod(l, jenis) { return (S.ujian && S.ujian[l] && S.ujian[l][jenis]) || null; }
+function ujLulus(l, jenis) { const r = ujRekod(l, jenis); return !!(r && r.lulus); }
+function ujBuka(l) { return l <= levelsData[0].id || (ujLulus(l - 1, 'dengar') && ujLulus(l - 1, 'tutur')); }
+function ujTier(l) { const n = levelsData.length, i = levelsData.findIndex(x => x.id === l) + 1; return i <= n / 3 ? 1 : (i <= 2 * n / 3 ? 2 : 3); }
+function ujPeratus(r) { return r ? Math.round(r.terbaik * 100) + '%' : '-'; }
+function ujAcak(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+function renderUjianSenarai() {
+  let tierLalu = 0;
+  document.getElementById('uj-senarai').innerHTML = levelsData.map(lvl => {
+    const t = ujTier(lvl.id), buka = ujBuka(lvl.id);
+    const d = ujLulus(lvl.id, 'dengar'), b = ujLulus(lvl.id, 'tutur');
+    const lulusDua = d && b;
+    let tajuk = '';
+    if (t !== tierLalu) { tierLalu = t; tajuk = `<div class="mn" style="color:var(--pt);margin-top:6px;">Peringkat ${UJ_TIER_NAMA[t]}</div>`; }
+    const bulat = !buka ? '🔒' : (lulusDua ? '✓' : lvl.id);
+    const warna = !buka ? '#64748B' : (lulusDua ? 'var(--hj)' : 'var(--nv)');
+    const status = !buka ? `Lulus ujian Level ${lvl.id - 1} dahulu`
+      : `🎧 ${ujLulus(lvl.id, 'dengar') ? '✓ ' : ''}${ujPeratus(ujRekod(lvl.id, 'dengar'))} · 🎤 ${ujLulus(lvl.id, 'tutur') ? '✓ ' : ''}${ujPeratus(ujRekod(lvl.id, 'tutur'))}`;
+    return tajuk + `<div class="cd1" style="${buka ? '' : 'opacity:.7;'}" onclick="ujBukaLevel(${lvl.id})">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:50%;background:${warna};color:var(--pt);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Lilita One',cursive;font-size:18px;flex-shrink:0;">${bulat}</div>
+        <div><div style="font-weight:800;font-size:15px;color:var(--nv);">${esc(lvl.title)}</div>
+        <div style="font-size:12px;font-weight:700;color:#475569;">${status}</div></div>
+      </div><span class="ms" style="color:var(--nv);">${buka ? 'chevron_right' : 'lock'}</span></div>`;
+  }).join('');
+}
+
+function bukaUjian() { renderUjianSenarai(); bukaSkim('scr-ujian'); }
+
+function ujBukaLevel(l) {
+  if (!ujBuka(l)) { toast(`Lulus Ujian Mendengar & Bertutur Level ${l - 1} dahulu 🔒`); bunyiKesan('salah'); return; }
+  UJL = l;
+  const lvl = ujLevel(l), t = ujTier(l);
+  document.getElementById('ujl-tajuk').textContent = 'Ujian Level ' + l;
+  const kad = (jenis, ikon, nama, ket) => {
+    const r = ujRekod(l, jenis);
+    return `<div class="cd1" onclick="ujMula(${l}, '${jenis}', false)">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:48px;height:48px;border-radius:16px;background:${r && r.lulus ? 'var(--hj)' : 'var(--nv2)'};color:var(--pt);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="ms">${ikon}</span></div>
+        <div><div style="font-weight:800;font-size:15px;color:var(--nv);">${nama} (${UJ_N} soalan)</div>
+        <div style="font-size:12px;font-weight:700;color:#475569;">${ket} · Terbaik: ${ujPeratus(r)}${r && r.lulus ? ' ✓ LULUS' : ''}${r ? ' · ' + r.cuba + 'x cuba' : ''}</div></div>
+      </div><span class="ms" style="color:var(--nv);">play_arrow</span></div>`;
+  };
+  document.getElementById('ujl-isi').innerHTML = `
+    <div class="kt" style="padding:12px;"><div style="font-weight:800;font-size:15px;color:var(--nv);">${esc(lvl.title)}</div>
+    <div style="font-size:12px;font-weight:700;color:#475569;">Peringkat ${UJ_TIER_NAMA[t]} · 70% soalan dari level ini, 30% ulang kaji level lepas</div></div>
+    ${kad('dengar', 'headphones', 'Ujian Mendengar', 'Lulus 70%')}
+    ${kad('tutur', 'mic', 'Ujian Bertutur', 'Lulus 60%')}
+    <div class="mn" style="color:var(--pt);margin-top:4px;">Latihan (tiada markah, tiada kunci)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="tb pt sm" onclick="ujMula(${l}, 'dengar', true)"><span class="ms">headphones</span> Latihan ${UJ_LATIHAN_N}</button>
+      <button class="tb pt sm" onclick="ujMula(${l}, 'tutur', true)"><span class="ms">mic</span> Latihan ${UJ_LATIHAN_N}</button>
+    </div>
+    <button class="tb nv lebar" onclick="bukaModul('level', ${l})"><span class="ms">menu_book</span> Belajar level ini dahulu</button>`;
+  bukaSkim('scr-ujian-level');
+}
+let UJL = 1;
+
+function ujSoalan(l, n) {
+  const cur = ujLevel(l).items.slice();
+  const lama = []; levelsData.forEach(x => { if (x.id < l) x.items.forEach(it => lama.push(it)); });
+  const nLama = lama.length ? Math.round(n * 0.3) : 0;
+  const pLama = ujAcak(lama).slice(0, nLama);
+  const pCur = ujAcak(cur).slice(0, n - pLama.length);
+  let semua = pCur.concat(pLama);
+  if (semua.length < n) {
+    const lebih = ujAcak(cur.concat(lama)).filter(it => !semua.includes(it));
+    semua = semua.concat(lebih.slice(0, n - semua.length));
+  }
+  semua = ujAcak(semua);
+  // Jika perkataan unik kurang daripada bilangan soalan, ulang (format soalan berbeza)
+  const asal = cur.concat(lama);
+  while (semua.length < n) {
+    const lagi = ujAcak(asal);
+    if (lagi[0] === semua[semua.length - 1]) lagi.push(lagi.shift());
+    semua = semua.concat(lagi.slice(0, n - semua.length));
+  }
+  return semua.slice(0, n);
+}
+
+function ujPilihan(l, it, kunci) {
+  const kolam = [];
+  levelsData.forEach(x => { if (x.id <= l) x.items.forEach(k => kolam.push(k)); });
+  const unik = new Set([it[kunci]]);
+  const lain = [];
+  ujAcak(kolam).forEach(k => {
+    if (lain.length >= 3) return;
+    if (unik.has(k[kunci]) || k.desc === it.desc || k.char === it.char) return;
+    unik.add(k[kunci]); lain.push(k);
+  });
+  return ujAcak([it].concat(lain));
+}
+
+function ujMula(l, jenis, latihan) {
+  ujHenti();
+  const n = latihan ? UJ_LATIHAN_N : UJ_N;
+  const items = ujSoalan(l, n);
+  const mulaJenis = Math.random() < 0.5 ? 0 : 1;
+  UJ = {
+    l, jenis, latihan, tier: ujTier(l), items, i: 0, fasa: 'soal', ok: [], skor: [], sendiri: 0,
+    jenisQ: items.map((_, k) => (k + mulaJenis) % 2 ? 'tulis' : 'maksud'),
+    pil: null, dijawab: false, cuba: 0, terbaikItem: 0, heard: '', mesej: '', dengar: false, rec: null, petunjuk: false, rumi: false, timer: null
+  };
+  UJ.pil = items.map((it, k) => ujPilihan(l, it, UJ.jenisQ[k] === 'tulis' ? 'char' : 'desc'));
+  bukaSkim('scr-ujian-run');
+  ujRender();
+  if (jenis === 'dengar') setTimeout(() => ujDengar(), 250);
+}
+
+function ujHenti() {
+  if (!UJ) return;
+  clearTimeout(UJ.timer);
+  try { if (UJ.rec) UJ.rec.abort(); } catch (e) {}
+  UJ.dengar = false;
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+}
+
+function ujTutup() {
+  if (UJ && UJ.fasa !== 'tamat' && !confirm('Keluar dari ujian? Kemajuan ujian ini tidak disimpan.')) return;
+  ujHenti();
+  renderUjianSenarai();
+  ujBukaLevel(UJ ? UJ.l : UJL);
+}
+
+function ujDengar() { if (UJ && UJ.fasa !== 'tamat') speakKo(UJ.items[UJ.i].char); }
+
+function ujRender() {
+  if (!UJ) return;
+  const n = UJ.items.length;
+  document.getElementById('uj-kira').textContent = UJ.fasa === 'tamat' ? 'Keputusan' : `Soalan ${UJ.i + 1}/${n}`;
+  document.getElementById('uj-skor').textContent = UJ.ok.filter(Boolean).length;
+  document.getElementById('uj-bar').style.width = (UJ.fasa === 'tamat' ? 100 : (UJ.i / n) * 100) + '%';
+  const kad = document.getElementById('uj-kad'), aksi = document.getElementById('uj-aksi');
+  if (UJ.fasa === 'tamat') { ujRenderTamat(kad, aksi); return; }
+  if (UJ.jenis === 'dengar') ujRenderDengar(kad, aksi); else ujRenderTutur(kad, aksi);
+}
+
+/* ---------- Mendengar ---------- */
+function ujRenderDengar(kad, aksi) {
+  const it = UJ.items[UJ.i], q = UJ.jenisQ[UJ.i], pil = UJ.pil[UJ.i];
+  kad.innerHTML = `<span class="mn" style="color:#64748B;">${UJ.latihan ? 'LATIHAN · ' : ''}${q === 'tulis' ? 'Dengar, pilih tulisan yang betul' : 'Dengar, pilih maksud yang betul'}</span>
+    <button class="tb nv lebar" onclick="ujDengar()"><span class="ms">volume_up</span> Dengar (boleh ulang)</button>`;
+  aksi.innerHTML = pil.map((p, k) => {
+    const teks = q === 'tulis'
+      ? `<span class="hangul" style="font-size:22px;font-weight:900;">${esc(p.char)}</span>${UJ.tier === 1 ? `<span style="display:block;font-size:12px;font-weight:700;color:#B84A62;">${esc(p.rumi)}</span>` : ''}`
+      : esc(p.desc);
+    return `<button class="opt1" data-i="${k}" onclick="ujJawab(${k})">${teks}</button>`;
+  }).join('');
+}
+
+function ujJawab(k) {
+  if (UJ.dijawab) return;
+  UJ.dijawab = true;
+  const it = UJ.items[UJ.i], q = UJ.jenisQ[UJ.i], pil = UJ.pil[UJ.i];
+  const betul = pil[k] === it;
+  UJ.ok.push(betul);
+  document.querySelectorAll('#uj-aksi .opt1').forEach((b, idx) => {
+    if (pil[idx] === it) b.classList.add('betul');
+    else if (idx === k) b.classList.add('salah');
+  });
+  bunyiKesan(betul ? 'betul' : 'salah');
+  if (!betul) srsCatatSalah({ char: it.char, rumi: it.rumi, desc: it.desc });
+  document.getElementById('uj-skor').textContent = UJ.ok.filter(Boolean).length;
+  UJ.timer = setTimeout(() => ujSeterusnya(), betul ? 800 : 1700);
+}
+
+function ujSeterusnya() {
+  UJ.i++; UJ.dijawab = false; UJ.cuba = 0; UJ.terbaikItem = 0; UJ.heard = ''; UJ.mesej = ''; UJ.petunjuk = false; UJ.rumi = false; UJ.fasa = 'soal';
+  if (UJ.i >= UJ.items.length) { ujTamat(); return; }
+  ujRender();
+  if (UJ.jenis === 'dengar') setTimeout(() => ujDengar(), 200);
+}
+
+/* ---------- Bertutur ---------- */
+function ujRenderTutur(kad, aksi) {
+  const it = UJ.items[UJ.i], t = UJ.tier;
+  const tunjukChar = t === 1 || UJ.petunjuk || t === 2;
+  const tunjukRumi = t === 1 || UJ.rumi || UJ.fasa === 'hasil';
+  kad.innerHTML = `<span class="mn" style="color:#64748B;">${UJ.latihan ? 'LATIHAN · ' : ''}Sebut perkataan ini dengan kuat</span>
+    <div style="font-family:'Lilita One',cursive;font-size:26px;color:var(--nv);line-height:1.25;">${esc(it.desc)}</div>
+    ${tunjukChar || UJ.fasa === 'hasil' ? `<div class="hangul" style="font-size:34px;font-weight:900;color:var(--nv);line-height:1.3;">${esc(it.char)}</div>` : `<button class="tb pt sm" onclick="UJ.petunjuk=true;ujRender()">Tunjuk petunjuk (tulisan)</button>`}
+    ${tunjukRumi ? `<div style="font-weight:800;font-size:15px;color:#B84A62;">${esc(it.rumi)}</div>` : (tunjukChar ? `<button class="tb pt sm" onclick="UJ.rumi=true;ujRender()">Tunjuk sebutan</button>` : '')}
+    ${UJ.fasa === 'hasil' ? ujHasilTeks() : ''}
+    ${UJ.mesej ? `<div style="font-size:13px;font-weight:700;color:#B03A48;">${esc(UJ.mesej)}</div>` : ''}`;
+  const mik = rpAdaMik();
+  if (UJ.fasa === 'hasil') {
+    const lulus = UJ.terbaikItem >= RP_LULUS;
+    aksi.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      ${!lulus && UJ.cuba < UJ_CUBA_MAX ? `<button class="tb pt sm" onclick="ujCubaLagi()"><span class="ms">refresh</span> Cuba lagi</button>` : `<button class="tb pt sm" onclick="ujDengar()"><span class="ms">volume_up</span> Dengar</button>`}
+      <button class="tb sm" onclick="ujTuturLanjut()">Seterusnya <span class="ms">arrow_forward</span></button></div>`;
+  } else {
+    aksi.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="tb pt sm" onclick="ujDengar()"><span class="ms">volume_up</span> Dengar contoh</button>
+      ${mik ? `<button class="tb sm ${UJ.dengar ? 'merakam' : ''}" onclick="ujMik()"><span class="ms">${UJ.dengar ? 'stop' : 'mic'}</span> ${UJ.dengar ? 'Berhenti' : 'Tekan &amp; sebut'}</button>`
+        : `<button class="tb sm" onclick="ujSendiri()"><span class="ms">check</span> Saya dah sebut</button>`}</div>
+      ${mik ? `<button class="tb pt sm" style="font-size:12px;" onclick="ujSendiri()">Mikrofon tak jalan? Saya dah sebut</button>` : `<div style="font-size:12px;font-weight:700;color:var(--pt);text-align:center;">Pelayar ini tiada pengecaman suara. Sebutan tidak dapat disahkan.</div>`}`;
+  }
+}
+
+function ujHasilTeks() {
+  if (UJ.sendirii) return `<div style="font-weight:800;">✓ Dilaporkan sendiri</div>`;
+  const sk = UJ.skorSemasa || 0;
+  const nota = sk >= RP_HEBAT ? '⭐ Hebat! Sebutan jelas' : (sk >= RP_LULUS ? '👍 Hampir tepat, lulus' : '🔁 Belum tepat');
+  return `<div style="font-weight:800;color:var(--nv);">${nota} (${Math.round(sk * 100)}%)</div>
+    <div style="font-size:13px;font-weight:700;color:#475569;">Dengar: ${esc(UJ.heard || '-')}</div>`;
+}
+
+function ujMik() {
+  if (UJ.dengar) { try { UJ.rec.stop(); } catch (e) {} return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { ujRender(); return; }
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  let rec;
+  try { rec = new SR(); } catch (e) { UJ.mesej = 'Mikrofon tidak dapat dimulakan.'; ujRender(); return; }
+  rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 5;
+  UJ.rec = rec; UJ.dengar = true; UJ.mesej = ''; UJ.ralat = ''; UJ.alt = [];
+  rec.onresult = (e) => { const r = e.results && e.results[0]; if (!r) return; for (let k = 0; k < r.length; k++) UJ.alt.push(r[k].transcript); };
+  rec.onerror = (e) => { UJ.ralat = e.error || 'ralat'; };
+  rec.onend = () => { if (!UJ || UJ.rec !== rec) return; UJ.dengar = false; ujSelesaiMik(); };
+  try { rec.start(); } catch (e) { UJ.dengar = false; UJ.mesej = 'Mikrofon tidak dapat dimulakan.'; }
+  ujRender();
+}
+
+function ujSelesaiMik() {
+  if (UJ.ralat === 'aborted') { ujRender(); return; }
+  if (!UJ.alt || !UJ.alt.length) {
+    UJ.mesej = UJ.ralat ? rpMesejRalat(UJ.ralat) : 'Tak dengar apa-apa. Cuba lagi.';
+    ujRender(); return;
+  }
+  const sasar = UJ.items[UJ.i].char;
+  let terbaik = -1, dengar = UJ.alt[0];
+  UJ.alt.forEach(a => { const sk = rpPersamaan(sasar, a); if (sk > terbaik) { terbaik = sk; dengar = a; } });
+  UJ.heard = dengar; UJ.skorSemasa = terbaik; UJ.sendirii = false; UJ.cuba++;
+  UJ.terbaikItem = Math.max(UJ.terbaikItem, terbaik);
+  bunyiKesan(terbaik >= RP_LULUS ? 'betul' : 'salah');
+  UJ.fasa = 'hasil';
+  ujRender();
+}
+
+function ujSendiri() {
+  try { if (UJ.rec) UJ.rec.abort(); } catch (e) {}
+  UJ.dengar = false; UJ.sendirii = true; UJ.skorSemasa = 0; UJ.heard = ''; UJ.terbaikItem = Math.max(UJ.terbaikItem, RP_LULUS); UJ.sendiriItem = true;
+  UJ.fasa = 'hasil'; ujRender();
+}
+
+function ujCubaLagi() { UJ.fasa = 'soal'; UJ.heard = ''; UJ.mesej = ''; UJ.sendirii = false; ujRender(); }
+
+function ujTuturLanjut() {
+  const it = UJ.items[UJ.i];
+  const lulus = UJ.terbaikItem >= RP_LULUS;
+  UJ.ok.push(lulus);
+  if (UJ.sendiriItem) UJ.sendiri++;
+  UJ.sendiriItem = false;
+  if (!lulus && UJ.terbaikItem < 0.5) srsCatatSalah({ char: it.char, rumi: it.rumi, desc: it.desc });
+  UJ.skor.push(UJ.terbaikItem);
+  ujSeterusnya();
+}
+
+/* ---------- Keputusan ---------- */
+function ujTamat() {
+  UJ.fasa = 'tamat';
+  const n = UJ.items.length, betul = UJ.ok.filter(Boolean).length, pct = betul / n;
+  const perlu = UJ.jenis === 'dengar' ? UJ_LULUS_DENGAR : UJ_LULUS_TUTUR;
+  UJ.pct = pct; UJ.betul = betul; UJ.perlu = perlu; UJ.lulus = pct >= perlu;
+  UJ.xp = 0; UJ.pertama = false; UJ.dibuka = false;
+  S.minit += 3;
+  if (!UJ.latihan) {
+    if (!S.ujian) S.ujian = {};
+    if (!S.ujian[UJ.l]) S.ujian[UJ.l] = {};
+    const lamaDua = ujLulus(UJ.l, 'dengar') && ujLulus(UJ.l, 'tutur');
+    const r = S.ujian[UJ.l][UJ.jenis] || { terbaik: 0, cuba: 0, lulus: false };
+    r.cuba++; r.terbaik = Math.max(r.terbaik, pct);
+    if (UJ.lulus && !r.lulus) { r.lulus = true; UJ.pertama = true; UJ.xp = 30; }
+    S.ujian[UJ.l][UJ.jenis] = r;
+    const duaLulus = ujLulus(UJ.l, 'dengar') && ujLulus(UJ.l, 'tutur');
+    UJ.dibuka = duaLulus && !lamaDua && !!ujLevel(UJ.l + 1);
+    if (UJ.dibuka) UJ.xp += 20;
+  } else {
+    UJ.xp = Math.round(pct * 5);
+  }
+  S.xp += UJ.xp;
+  saveState();
+  if (UJ.lulus && !UJ.latihan) { konfeti(); setTimeout(() => bunyiKesan('lulus'), 300); }
+  else setTimeout(() => bunyiKesan(UJ.lulus ? 'lulus' : 'gagal'), 300);
+  kemasKiniHUD();
+  ujRender();
+}
+
+function ujRenderTamat(kad, aksi) {
+  const n = UJ.items.length;
+  const salah = UJ.items.filter((_, k) => !UJ.ok[k]);
+  const mesej = UJ.latihan ? `Latihan selesai. Tiada markah rasmi.`
+    : (UJ.lulus ? (UJ.dibuka ? `LULUS! Level ${UJ.l + 1} dibuka 🔓` : 'LULUS!') : `Belum lulus. Perlu ${Math.round(UJ.perlu * 100)}%. Cuba lagi!`);
+  kad.innerHTML = `<div style="font-size:48px;">${UJ.lulus ? '🎉' : '💪'}</div>
+    <div style="font-family:'Lilita One',cursive;font-size:32px;color:var(--nv);">${UJ.betul}/${n} (${Math.round(UJ.pct * 100)}%)</div>
+    <div style="font-weight:800;font-size:15px;color:${UJ.lulus ? '#1F7A3A' : '#B03A48'};">${mesej}</div>
+    ${UJ.xp ? `<div style="font-weight:800;color:var(--nv);">+${UJ.xp} XP</div>` : ''}
+    ${UJ.sendiri ? `<div style="font-size:12px;font-weight:700;color:#64748B;">${UJ.sendiri} sebutan dilaporkan sendiri (tidak disahkan mikrofon).</div>` : ''}
+    ${salah.length ? `<div style="width:100%;text-align:left;"><div class="mn" style="color:#64748B;">Perlu diulang (masuk Ulang Kaji):</div>${salah.map(it => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:2px dashed #CBD5E1;padding:6px 0;"><div><span class="hangul" style="font-weight:900;font-size:18px;">${esc(it.char)}</span> <span style="color:#B84A62;font-weight:800;font-size:13px;">${esc(it.rumi)}</span><div style="font-size:12px;font-weight:700;color:#475569;">${esc(it.desc)}</div></div><button class="rb nv" style="width:40px;height:40px;" onclick="speakKo('${it.char.replace(/'/g, "\\'")}')" aria-label="Dengar"><span class="ms" style="font-size:20px;">volume_up</span></button></div>`).join('')}</div>` : ''}`;
+  const lagi = `<button class="tb pt lebar" onclick="ujMula(${UJ.l}, '${UJ.jenis}', ${UJ.latihan})"><span class="ms">refresh</span> ${UJ.latihan ? 'Latihan lagi' : 'Ulang ujian'}</button>`;
+  const lain = UJ.jenis === 'dengar' ? 'tutur' : 'dengar';
+  const lainBtn = `<button class="tb nv lebar" onclick="ujMula(${UJ.l}, '${lain}', ${UJ.latihan})"><span class="ms">${lain === 'dengar' ? 'headphones' : 'mic'}</span> ${lain === 'dengar' ? 'Ujian Mendengar' : 'Ujian Bertutur'}</button>`;
+  const seterus = UJ.dibuka ? `<button class="tb lebar" onclick="ujBukaLevel(${UJ.l + 1})">Ujian Level ${UJ.l + 1} <span class="ms">arrow_forward</span></button>` : '';
+  aksi.innerHTML = seterus + lagi + (UJ.latihan ? '' : lainBtn) + `<button class="tb pt lebar" onclick="renderUjianSenarai();ujBukaLevel(${UJ.l})">Kembali ke Level ${UJ.l}</button>`;
+}
+
+/* ================= WORKSHEET PDF ================= */
+const WS_SENARAI = [
+  { fail: 'worksheet-1-abjad.pdf', tajuk: 'Lembaran 1 · Abjad (Vokal & Konsonan)', ket: '4 muka · tulis ikut huruf kelabu, 21 vokal dan 19 konsonan' },
+  { fail: 'worksheet-2-sukukata.pdf', tajuk: 'Lembaran 2 · Suku Kata Asas', ket: '3 muka · 14 konsonan × 10 vokal' },
+  { fail: 'worksheet-3-ayat.pdf', tajuk: 'Lembaran 3 · Ayat Harian', ket: '6 muka · 30 ayat dengan sebutan dan maksud' },
+  { fail: 'worksheet-4-grid-kosong.pdf', tajuk: 'Kertas Grid Kosong', ket: '1 muka · latihan bebas (cetak berulang kali)' }
+];
+function bukaWorksheet() {
+  document.getElementById('ws-senarai').innerHTML = WS_SENARAI.map((w, i) => `
+    <a class="cd1" href="${w.fail}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:14px;background:var(--nv);color:var(--pt);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="ms">picture_as_pdf</span></div>
+        <div><div style="font-weight:800;font-size:15px;color:var(--nv);">${w.tajuk}</div>
+        <div style="font-size:12px;font-weight:700;color:#475569;">${w.ket}</div></div>
+      </div><span class="ms" style="color:var(--nv);">download</span></a>`).join('');
+  bukaSkim('scr-worksheet');
 }
 
 /* ================= READING LAB (BACAAN PENDEK) ================= */
@@ -8271,7 +8682,7 @@ function kemasKiniJam() {
   document.getElementById('jam-hud').textContent = `${h}:${m}`;
 }
 
-const skrinSelamat = ['scr-onboard', 'scr-home', 'scr-intro', 'scr-levels', 'scr-special', 'scr-conv', 'scr-baca', 'scr-grammar', 'scr-words', 'scr-profil'];
+const skrinSelamat = ['scr-ujian', 'scr-onboard', 'scr-home', 'scr-intro', 'scr-levels', 'scr-special', 'scr-conv', 'scr-baca', 'scr-grammar', 'scr-words', 'scr-profil'];
 
 window.addEventListener('DOMContentLoaded', () => {
   initRender();
